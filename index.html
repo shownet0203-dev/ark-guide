@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARK攻略ノート</title>
+<meta name="claude:search" content="ARK: Survival Ascended の日本語攻略ノート。生物図鑑、テイム計算、11マップの素材と生息地を拡大できる地図、素材の集め方、ブリーディングの個体管理とタイマー、コマンド集が広告なしで使える。濃い緑と生成りの手帳風デザインで、スマホでは画面下のタブで切り替える。ARK攻略アプリ、恐竜図鑑、テイム計算機、リソースマップとも。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2ead8,#121813);--paper:light-dark(#fffaf0,#1c241e);--ink:light-dark(#1d2a20,#ebe6d8);--line:light-dark(#dccfb3,#323e37);--jg:#1f4a33;--jg2:#2c6447;--nav:light-dark(#1f4a33,#8fd3a6);--hot:#d9541e;--chip:light-dark(#e8efe1,#25332a);--mut:light-dark(#5b675d,#a5ada1);--sea:light-dark(#cfe0dc,#10201d);--land:light-dark(#f8f1df,#2a352d);--cave:light-dark(#2c6447,#7fc79a);--sh:0 1px 2px rgb(30 40 30 / .08),0 6px 18px rgb(30 40 30 / .07)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.hd{background:var(--jg);color:#f4eedd;padding:18px max(4vw,16px) 14px}
+.top{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none}
+h1{font-size:clamp(24px,4vw,36px)}
+h1 small{display:block;font:500 13px/1.4 "Zen Kaku Gothic New",sans-serif;opacity:.8;margin-top:5px}
+.search{flex:1 1 300px;max-width:540px;position:relative}
+.search input[type=search]{width:100%;font:inherit;font-size:17px;padding:11px 14px 11px 46px;border-radius:14px;border:2px solid transparent;background:#fffaf0;color:#1d2a20;min-height:50px}
+.search input[type=search]:focus{outline:none;border-color:var(--hot)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:#1f4a33}
+.tabbar{position:sticky;top:0;z-index:10;background:var(--jg);padding:0 max(4vw,16px);box-shadow:0 2px 0 rgb(0 0 0 / .08)}
+.tabbar nav{max-width:1240px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabbar a{flex:none;display:flex;gap:7px;align-items:center;color:#f4eedd;text-decoration:none;padding:10px 14px;border-radius:12px 12px 0 0;font-weight:700;font-size:15px;min-height:46px;margin-top:4px}
+.tabbar a svg{width:19px;height:19px;opacity:.85}
+.tabbar a:hover{background:var(--jg2)}
+.tabbar a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav{display:none}
+main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 48px}
+section{display:none}
+section.on{display:block}
+.note{font-size:13px;color:var(--mut);margin:0 0 12px}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+select,input[type=text],input[type=number],input[type=search],textarea{font:inherit;font-size:16px;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.f{font-size:14px;font-weight:500;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.f:hover{border-color:var(--jg2)}
+.f[aria-pressed=true]{background:var(--jg);border-color:var(--jg);color:#f4eedd}
+.f.sm{min-height:34px;padding:4px 11px;font-size:13px}
+.f.dim{opacity:.5}
+.seg{display:inline-flex;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 15px;min-height:36px;font-size:14px;font-weight:700;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--jg);color:#f4eedd}
+.btn{font-size:14px;font-weight:700;border:0;background:var(--jg);color:#f4eedd;border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:none;border:1.5px solid var(--jg2);color:var(--ink)}
+.btn.warn{background:var(--hot);color:#fff}
+.btn.sm{font-size:13px;padding:5px 11px;min-height:36px}
+.link{border:0;background:none;color:var(--hot);font-weight:700;font-size:14px;cursor:pointer;padding:6px 4px;min-height:36px}
+details.more{display:inline-block}
+details.more summary{list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+.fpanel{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.fpanel label{display:grid;gap:3px;font-size:13px;color:var(--mut)}
+.fpanel label.ck{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px}
+.fpanel input[type=checkbox]{width:20px;height:20px;accent-color:var(--jg2)}
+.quick{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}
+.quick .lab{font-size:13px;color:var(--mut);flex:none}
+.quick .f{flex:none}
+.count{font-size:14px;color:var(--mut);margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 10px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 12px;cursor:pointer;text-align:left;box-shadow:var(--sh);position:relative}
+.card:hover{border-color:var(--jg2)}
+.dt{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 19px "Dela Gothic One",sans-serif;grid-row:span 3;align-self:start}
+.d-meat{background:#b5452b}.d-herb{background:#3d7f4b}.d-omni{background:#b07a12}.d-fish{background:#2f6aa8}.d-oth{background:#707a72}.d-res{background:var(--hot)}
+.card b.cn{font:400 17px/1.25 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;padding-right:22px}
+.card .en{font-size:12px;color:var(--mut);margin-top:-2px}
+.card .cm{font-size:12.5px;color:var(--mut);grid-column:2}
+.card .star{position:absolute;top:10px;right:12px;color:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12px;background:var(--chip);border-radius:6px;padding:1px 7px;white-space:nowrap;font-weight:500}
+.chip.ko{background:var(--jg);color:#f4eedd}
+.chip.ps{background:color-mix(in srgb,var(--jg2) 20%,transparent)}
+.chip.sp{background:color-mix(in srgb,var(--hot) 20%,transparent)}
+.chip.no{background:none;border:1px solid var(--line);color:var(--mut)}
+.chip.p{background:var(--hot);color:#fff}
+.chip.new{background:#e0a21b;color:#1d2a20}
+.empty{padding:28px;text-align:center;color:var(--mut);background:var(--paper);border-radius:14px;border:1px dashed var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.panel h2{font-size:21px;margin-bottom:12px}
+.panel h3{font-size:16px;margin:16px 0 8px}
+.panel ul,.panel ol{margin:0;padding-left:1.3em}
+.panel li{margin:3px 0}
+.sub{background:var(--bg);border-radius:14px;padding:14px}
+dl.kv{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14.5px}
+dl.kv dt{color:var(--mut);white-space:nowrap}
+dl.kv dd{margin:0}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
+.form label{display:grid;gap:3px;font-size:13px;color:var(--mut)}
+.form input,.form select{width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+.pick{position:relative}
+.pick input{width:100%}
+.pl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0 / .18);max-height:320px;overflow:auto;padding:4px}
+.pl button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:none;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:15px;min-height:42px;align-items:center}
+.pl button:hover,.pl button:focus{background:var(--chip)}
+.pl small{color:var(--mut);font-size:12px}
+.pl .note{padding:10px;margin:0}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:4px 0 10px}
+.big{background:var(--bg);border-radius:12px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.big span{font-size:12px;color:var(--mut)}
+.big b{font:400 22px/1.2 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.big b small{font:700 13px "Zen Kaku Gothic New",sans-serif;margin-left:2px}
+.big em{font-style:normal;font-size:12.5px;color:var(--mut)}
+.big.hot{background:var(--hot);color:#fff}
+.big.hot span,.big.hot em{color:#fff;opacity:.9}
+.big.food b{font-size:18px}
+.weap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,118px),1fr));gap:6px;margin:6px 0 10px}
+.weap div{border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:grid}
+.weap b{font:400 20px/1.2 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.weap span{font-size:12px;color:var(--mut)}
+.lbl{font-size:13px;font-weight:700;margin:12px 0 2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:700;color:var(--mut);font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.best{background:color-mix(in srgb,var(--hot) 22%,transparent);font-weight:700}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--chip)}
+tr.first td{font-weight:700}
+th.sort{cursor:pointer}
+.mapbox{position:relative;width:100%;aspect-ratio:1/1;background:var(--sea);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--ink);outline-color:var(--land);column-rule-color:var(--paper)}
+#mCanvas{cursor:crosshair;touch-action:pan-y}
+.mvsw{position:absolute;left:10px;top:10px;z-index:2;box-shadow:var(--sh);padding:2px}.mvsw button{min-height:32px;padding:4px 12px;font-size:13px}
+.imgwait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;pointer-events:none}
+#mCanvas.zoomed{touch-action:none;cursor:grab}
+.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:20px;font-weight:700;box-shadow:var(--sh);cursor:pointer;display:grid;place-items:center}
+.zoom button.w{font-size:12px}
+.pickline{font-size:14px;margin:8px 0 0;min-height:1.6em}
+.lg{margin:12px 0 0}
+.lgh{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none;box-shadow:0 0 0 1px rgb(0 0 0 / .15)}
+.spots{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.spots button{width:100%;display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:10px;align-items:center;background:none;border:0;border-radius:8px;padding:6px 8px;font-size:14px;cursor:pointer;text-align:left;min-height:40px}
+.spots button:hover{background:var(--chip)}
+.spots .co{font-variant-numeric:tabular-nums;font-weight:700}
+.spots i{height:8px;border-radius:4px;background:var(--hot);display:block}
+.spots em{font-style:normal;font-size:12px;color:var(--mut)}
+.here{background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.here h3{margin:0 0 6px!important}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+dialog{border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);width:min(900px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0 / .5)}
+.dh{position:sticky;top:0;background:var(--jg);color:#f4eedd;padding:14px 12px 0 18px;z-index:2}
+.dh .t{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.dh h2{font-size:24px}
+.dh small{display:block;font:14px "Zen Kaku Gothic New",sans-serif;opacity:.85;margin-top:4px}
+.x{background:none;border:0;color:inherit;font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer;border-radius:10px;flex:none}
+.x:hover{background:var(--jg2)}
+.jump{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.jump a{flex:none;font-size:14px;font-weight:700;color:#f4eedd;opacity:.85;padding:9px 12px;text-decoration:none;border-bottom:3px solid transparent;min-height:42px}
+.jump a:hover{opacity:1;border-color:var(--hot)}
+.db{padding:16px 18px 22px;display:grid;gap:18px}
+.db h3{font-size:17px;margin:0 0 8px}
+[id^=dj-]{scroll-margin-top:118px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.statbar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.statbar i{display:block;height:10px;border-radius:5px;background:var(--jg2)}
+.statbar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.steps{list-style:none;padding:0!important}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);margin:0!important}
+.steps input{width:22px;height:22px;margin:3px 8px;accent-color:var(--jg2)}
+.steps b{display:block}
+.steps span{font-size:14px;color:var(--mut)}
+.steps li.done b{text-decoration:line-through;opacity:.6}
+.pbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.pbar i{display:block;height:100%;background:var(--hot)}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.cmd code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--chip);padding:4px 8px;border-radius:6px;overflow-wrap:anywhere}
+.cmd p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mut)}
+textarea{width:100%;min-height:300px;resize:vertical;font-family:inherit}
+.sync{font-size:13px;color:var(--mut)}
+.timer{padding:10px 0;border-bottom:1px solid var(--line)}
+.timer .tt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.timer b{font-size:15px}
+.timer span{font-size:13px;color:var(--mut)}
+.tkv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 10px;font-size:15px}.tkv dt{color:var(--mut);font-size:13px;padding-top:3px}.tkv dd{margin:0}
+.hsteps{margin:0 0 10px;padding:8px 12px 8px 34px;background:var(--chip);border-left:4px solid var(--hot);border-radius:0 10px 10px 0;font-size:15px}.hsteps li{margin:3px 0}
+details.boss{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;background:var(--paper)}
+details.boss>summary{cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;list-style:none}
+details.boss>summary::-webkit-details-marker{display:none}
+details.boss>summary::after{content:"＋";margin-left:auto;font-weight:700;color:var(--hot)}
+details.boss[open]>summary::after{content:"－"}
+details.boss>summary b{font-size:17px}
+details.boss>summary .bm{font-size:13px;opacity:.75}
+details.boss .bb{padding:0 14px 14px}
+.bsh{margin:20px 0 8px!important;font-size:18px!important}
+.bh{margin:14px 0 6px;font-size:15px}
+.sum{display:grid;gap:6px;margin:6px 0 4px}
+.srow{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 10px;background:var(--chip);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.srow em{grid-column:2;font-style:normal;font-size:13px;opacity:.8}
+.blist{margin:4px 0 10px;padding-left:1.3em;font-size:15px}.blist li{margin:3px 0}
+@media (max-width:560px){details.boss dl.kv,#dj-boss dl.kv{grid-template-columns:1fr;gap:0}details.boss dl.kv dt,#dj-boss dl.kv dt{font-weight:700;margin-top:8px}details.boss .bb{padding:0 12px 12px}}
+.how{border-left:4px solid var(--hot);padding:8px 12px;background:var(--chip);border-radius:0 10px 10px 0;margin:0 0 10px;font-size:15px}
+.sheet{width:min(420px,calc(100% - 24px))}
+.sheet .db{gap:8px}
+.sheet a{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;min-height:52px}
+.sheet a svg{width:22px;height:22px}
+.sheet a span{font-weight:400;font-size:13px;color:var(--mut);margin-left:auto}
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:13px;color:var(--mut)}
+footer a{color:inherit}
+@media(max-width:760px){
+  .tabbar{display:none}
+  h1 small{display:none}
+  .brand svg{width:36px;height:36px}
+  .hd{padding-top:14px}
+  main{padding-top:16px}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .bnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgb(0 0 0 / .08)}
+  .bnav a,.bnav button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--mut);text-decoration:none;background:none;border:0;padding:5px 0;min-height:54px;border-radius:12px;cursor:pointer}
+  .bnav svg{width:24px;height:24px}
+  .bnav [aria-current=page]{color:var(--nav);background:var(--chip)}
+}
+@media(max-width:600px){
+  .panel{padding:14px}
+  th,td{padding:6px 5px}
+  .db{padding:14px 12px 20px}
+  dialog{width:100%;height:100%;max-height:100%;border-radius:0;margin:0}
+  .sheet{top:auto;bottom:0;height:auto;margin:0;border-radius:18px 18px 0 0;width:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .dh h2{font-size:20px}
+  .big b{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="19" cy="10" r="1.8"/><path d="M12.5 11c-2.8 0-5.5 3.6-5.5 6.2 0 1.7 1.3 2.8 2.8 2.8 1.1 0 1.7-.6 2.7-.6s1.6.6 2.7.6c1.5 0 2.8-1.1 2.8-2.8 0-2.6-2.7-6.2-5.5-6.2z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9zM3 9h18M9.5 4 12 9l2.5-5M12 9v11"/></symbol>
+  <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c-3.6 0-6.5 5.6-6.5 10.2A6.5 6.5 0 0 0 12 20a6.5 6.5 0 0 0 6.5-6.8C18.5 8.6 15.6 3 12 3z"/><path d="M9 13.5l1.8 1.5 2.4-2.2 2 1.6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5L19 18H5zM5 21h14"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 10 3 2.5L7 15M12.5 15.5h4.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+</svg>
+<header class="hd">
+  <div class="top">
+    <a class="brand" href="#dinos">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f4eedd"/><path d="M13 33c3-9 8-15 15-18 3-1 6 0 7 2-2 1-3 3-3 5 0 5-4 10-10 11z" fill="#1f4a33"/><path d="M33 14l3-4M36 17l4-2" stroke="#d9541e" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="19" r="1.6" fill="#f4eedd"/></svg>
+      <h1>ARK攻略ノート<small>Survival Ascended 用。図鑑・テイム計算・マップ・素材・ブリーディング管理</small></h1>
+    </a>
+    <label class="search" for="q">
+      <svg class="ico" viewBox="0 0 24 24" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="生物・素材を検索（ひらがな・英語OK）" autocomplete="off" aria-label="生物や素材を検索">
+    </label>
+  </div>
+</header>
+<div class="tabbar">
+  <nav id="nav" aria-label="ページ">
+    <a href="#dinos"><svg class="ico"><use href="#i-book"/></svg>生物図鑑</a><a href="#taming"><svg class="ico"><use href="#i-paw"/></svg>テイム計算</a><a href="#maps"><svg class="ico"><use href="#i-map"/></svg>マップ</a><a href="#res"><svg class="ico"><use href="#i-gem"/></svg>素材</a><a href="#bosses"><svg class="ico"><use href="#i-crown"/></svg>ボス</a><a href="#breed"><svg class="ico"><use href="#i-egg"/></svg>ブリーディング</a><a href="#start"><svg class="ico"><use href="#i-flag"/></svg>序盤</a><a href="#commands"><svg class="ico"><use href="#i-term"/></svg>コマンド</a><a href="#notes"><svg class="ico"><use href="#i-pen"/></svg>メモ</a>
+  </nav>
+</div>
+<main>
+  <section id="dinos">
+    <div class="bar2">
+      <div class="seg" role="group" aria-label="生息場所">
+        <button type="button" data-ty="" aria-pressed="true">すべて</button><button type="button" data-ty="land" aria-pressed="false">陸</button><button type="button" data-ty="air" aria-pressed="false">空</button><button type="button" data-ty="water" aria-pressed="false">水</button>
+      </div>
+      <button class="f" type="button" data-tog="ride" aria-pressed="false">騎乗できる</button>
+      <button class="f" type="button" data-tog="fav" aria-pressed="false">★ お気に入り</button>
+      <button class="f" type="button" id="fBtn" aria-expanded="false" aria-controls="fPanel">絞り込み・並び替え<span id="fN"></span></button>
+      <div class="fpanel" id="fPanel" hidden>
+        <label>マップ<select id="fMap"></select></label>
+        <label>テイム方法<select id="fTame"><option value="">すべて</option><option value="KO">昏睡（気絶させてエサ）</option><option value="Passive">手渡し（起きている間にエサ）</option><option value="Special">特殊（卵・ミニゲームなど）</option><option value="No">テイム不可</option></select></label>
+        <label>食性<select id="fDiet"><option value="">すべて</option></select></label>
+        <label>並び順<select id="fSort"><option value="">名前順</option><option value="new">ASAに来たのが新しい順</option></select></label>
+        <label class="ck"><input type="checkbox" id="fPaid" checked>有料DLCの生物も出す</label>
+      </div>
+    </div>
+    <div class="quick" id="recent"></div>
+    <p class="count"><span id="dcount">読み込み中…</span><button class="link" type="button" id="fClr" hidden>条件をクリア</button></p>
+    <div class="grid" id="dlist"></div>
+  </section>
+
+  <section id="taming">
+    <div class="two">
+      <div class="panel">
+        <h2>テイム計算</h2>
+        <div class="form" style="grid-template-columns:minmax(0,1fr)">
+          <label>生物（名前の一部でOK）<div class="pick" id="tcPick"></div></label>
+        </div>
+        <div class="form" style="margin-top:10px">
+          <label>レベル<input type="number" id="tcLv" min="1" max="500" value="150"></label>
+          <label>テイム倍率<input type="number" id="tcMul" min="0.1" step="0.5" value="1"></label>
+        </div>
+        <div class="presets" aria-label="よく使う値"></div>
+        <div id="tcOut" style="margin-top:14px"></div>
+      </div>
+      <div class="cols" style="grid-template-columns:minmax(0,1fr)">
+        <div class="panel"><h2>昏睡テイムの流れ</h2>
+          <ol>
+            <li>好物（キブル・お気に入りのエサ）をインベントリに用意する。</li>
+            <li>麻酔矢・麻酔弾、序盤は棍棒やパチンコで<b>気絶値</b>を削る。頭に当てると多く入る。</li>
+            <li>倒れたらエサを生物のインベントリに入れる。殴ったり攻撃されたりすると<b>テイム効率</b>が下がる。</li>
+            <li>気絶値が減ってきたら<b>ナルコベリー</b>か<b>麻酔薬</b>で維持する。</li>
+            <li>テイムが終わるまで周りの敵から守る。</li>
+          </ol>
+        </div>
+        <div class="panel"><h2>用語</h2>
+          <dl class="kv">
+            <dt>テイム効率</dt><dd>高いほどテイム後にボーナスレベルが付く。100%でレベルの半分が上乗せ。</dd>
+            <dt>テイム倍率</dt><dd>公式サーバーとシングルの初期設定は1。イベント中は2〜3倍になることがある。</dd>
+            <dt>手渡し</dt><dd>起きている生物に手からエサを渡す（ホットバーのいちばん右に置いて使うキー）。驚かせない、攻撃しない。</dd>
+            <dt>特殊</dt><dd>卵を盗んで孵化、獲物を運ぶ、ミニゲーム、挑戦など。図鑑の詳細とテイム計算に手順があります。</dd>
+          </dl>
+        </div>
+        <div class="panel"><h2>キブルの段階</h2>
+          <dl class="kv">
+            <dt>キブル(基本)</dt><dd>小型向け</dd><dt>キブル(簡易)</dt><dd>序盤の中型</dd><dt>キブル(通常)</dt><dd>中型の草食など</dd>
+            <dt>キブル(優)</dt><dd>大型・飛行など</dd><dt>キブル(超級)</dt><dd>ティラノサウルスなど大型肉食</dd><dt>キブル(特級)</dt><dd>最上位の生物</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="maps">
+    <div class="bar2">
+      <select id="mMap" aria-label="マップ"></select>
+      <div class="pick" id="mDinoPick" style="flex:1 1 240px;max-width:360px"></div>
+    </div>
+    <div class="two">
+      <div>
+        <div class="mapbox"><canvas id="mCanvas"></canvas><div class="seg mvsw" role="group" aria-label="地図の表示"><button type="button" data-mv="img">画像</button><button type="button" data-mv="plain">図だけ</button></div><span class="imgwait" id="mImgWait" hidden>地図の画像を読み込み中…</span>
+          <div class="zoom"><button type="button" data-z="in" aria-label="拡大">＋</button><button type="button" data-z="out" aria-label="縮小">－</button><button type="button" class="w" data-z="fit" aria-label="全体を表示">全体</button></div>
+        </div>
+        <p class="pickline" id="mPick"><span class="note">地図を押すとその地点の座標と、近くの素材・生物が出ます。拡大中はドラッグで移動。</span></p>
+        <div id="mLegend"></div>
+        <p class="note" id="mNote" style="margin-top:10px"></p>
+      </div>
+      <div class="panel">
+        <h2 id="mTitle">マップ</h2>
+        <div id="mSide"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="res">
+    <div class="bar2"><select id="rMap" aria-label="マップ"></select><span class="note" style="margin:0">素材を選ぶと、集め方とこのマップで多い場所が出ます</span></div>
+    <div class="rchips" id="rChips"></div>
+    <div class="two">
+      <div class="panel" id="rInfo"></div>
+      <div>
+        <div class="mapbox"><canvas id="rCanvas"></canvas><div class="seg mvsw" role="group" aria-label="地図の表示"><button type="button" data-mv="img">画像</button><button type="button" data-mv="plain">図だけ</button></div></div>
+        <p class="note" id="rNote" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="breed">
+    <div class="bar2">
+      <select id="bSp" aria-label="種類で絞り込み"></select>
+      <button class="btn" id="bAdd" type="button">＋ 個体を登録</button>
+      <span class="sync" id="sync">保存先を確認中…</span>
+    </div>
+    <div class="panel" style="margin-bottom:16px">
+      <h2 id="bTitle">登録した個体</h2>
+      <p class="note">数値はゲーム内のステータス画面の値をそのまま入力。各ステータスの最大値がオレンジになります。行を押すと編集、見出しを押すと並び替え。</p>
+      <div class="scroll" id="bTable"></div>
+    </div>
+    <div class="cols">
+      <div class="panel"><h2>おすすめの組み合わせ</h2><div class="row" id="bTargets" style="margin-bottom:10px"></div><div id="bPair"></div></div>
+      <div class="panel"><h2>孵化・成長タイマー</h2>
+        <div class="form" style="grid-template-columns:minmax(0,1fr)"><label>種類<div class="pick" id="tPick"></div></label></div>
+        <div class="form" style="margin:10px 0">
+          <label>段階<select id="tKind"><option value="inc">卵・妊娠</option><option value="mat">赤ちゃん成長</option><option value="imp">次の刷り込み</option></select></label>
+          <label>ブリード倍率<input type="number" id="tMul" value="1" min="0.1" step="0.1"></label>
+        </div>
+        <button class="btn" id="tStart" type="button">今からスタート</button>
+        <div id="tList" style="margin-top:8px"></div>
+      </div>
+      <div class="panel"><h2>バックアップ</h2>
+        <p class="note">別の端末や記録の保管用。ファイルに書き出して別の端末で読み込むか、コピーした文字を貼り付けて読み込めます。</p>
+        <div class="row" style="margin-bottom:8px"><button class="btn ghost" id="bFExp" type="button">ファイルに書き出す</button><label class="btn ghost" style="cursor:pointer">ファイルから読み込む<input id="bFImp" type="file" accept=".json,application/json" hidden></label></div>
+        <div class="row" style="margin-bottom:8px"><button class="btn ghost" id="bExp" type="button">データをコピー</button><button class="btn ghost" id="bImp" type="button">貼り付けた内容を読み込む</button></div>
+        <textarea id="bIO" style="min-height:120px" placeholder="ここに貼り付け"></textarea>
+        <p class="note" id="bIOmsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bosses">
+    <div class="panel"><h2>ボス攻略</h2>
+      <p class="note" style="margin:6px 0 10px">召喚に必要なもの・戦う場所・倒し方のコツをマップごとにまとめています。ボスの名前を押すと開きます。</p>
+      <div class="row" id="bsF" role="group" aria-label="マップで絞り込む"></div>
+      <div id="bsList"><p class="note">読み込み中…</p></div>
+      <p class="note" style="margin-top:14px">出典：ARK Official Community Wiki の各ボスのページ。数値はアップデートで変わることがあります。</p>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="cols">
+      <div class="panel"><h2>序盤ロードマップ</h2><div class="pbar"><i id="pbar" style="width:0"></i></div><p class="note" id="ptext"></p><ol class="steps" id="steps"></ol><button class="btn ghost" id="sReset" type="button">チェックをリセット</button></div>
+      <div class="panel"><h2>拠点づくりのメモ</h2>
+        <ul>
+          <li>最初は水辺の近くで、大型肉食がうろつかない海岸沿いが安全。</li>
+          <li>わら→木→石の順に建て替える。石からは小型肉食に壊されにくい。</li>
+          <li>保冷庫や冷蔵庫に肉を入れると腐りにくい。</li>
+          <li>寝袋やベッドはリスポーン地点になる。遠征前に置いておく。</li>
+          <li>レベルアップのポイントは序盤「体力・スタミナ・重量」を優先すると死ににくい。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="commands">
+    <p class="note">シングルプレイはそのまま入力。サーバーでは管理者パスワードで EnableCheats した後に使います。PC は Tab キーでコンソール。</p>
+    <div class="cols">
+      <div class="panel"><h2>生物を出す</h2>
+        <div class="form" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-bottom:8px">
+          <label>生物<div class="pick" id="cgPick"></div></label>
+          <label>レベル<input type="number" id="cgLv" min="1" value="150"></label>
+        </div>
+        <div id="cgOut"></div>
+      </div>
+    </div>
+    <div class="cols" id="cmdcols" style="margin-top:16px"></div>
+  </section>
+
+  <section id="notes">
+    <div class="cols">
+      <div><label for="memo"><h2 style="font-size:21px;margin-bottom:10px">自分用メモ</h2></label><textarea id="memo" placeholder="拠点の座標、サーバー設定など"></textarea><p class="note" id="saved"></p></div>
+      <div class="panel"><h2>★お気に入りの生物</h2><div id="favs"></div></div>
+    </div>
+  </section>
+</main>
+<footer>生物・テイム・生息地のデータは <a href="https://ark.wiki.gg/" target="_blank" rel="noopener">ARK Official Community Wiki</a>（英語版・日本語版、CC BY-NC-SA 4.0）、素材の位置・オベリスク・見張り塔は <a href="https://www.cynickalsoftware.com/asa-spawn-map.html" target="_blank" rel="noopener">CyNickal Software の ASA Spawn Map</a>（ゲームファイル ver 1.101 から読み出したデータ）をもとに作成。地図の画像は ARK Official Community Wiki のマップ画像です（元はゲーム内の地図で、権利は Studio Wildcard にあります）。洞窟の中か外かは wiki の洞窟の印から判定し、アストレオスとロストコロニーはゲームデータの洞窟の補給物資と洞窟の生物の出現場所から推定しています。日本語名はゲーム内の表記に合わせています（新しい生物・素材は仮の読み）。座標はゲーム内の緯度・経度。アップデートで変わることがあります。</footer>
+
+<nav class="bnav" id="bnav" aria-label="ページ">
+  <a href="#dinos"><svg class="ico"><use href="#i-book"/></svg>図鑑</a>
+  <a href="#taming"><svg class="ico"><use href="#i-paw"/></svg>テイム</a>
+  <a href="#maps"><svg class="ico"><use href="#i-map"/></svg>マップ</a>
+  <a href="#res"><svg class="ico"><use href="#i-gem"/></svg>素材</a>
+  <a href="#breed"><svg class="ico"><use href="#i-egg"/></svg>繁殖</a>
+  <button type="button" id="moreBtn"><svg class="ico"><use href="#i-more"/></svg>その他</button>
+</nav>
+
+<dialog id="more" class="sheet" aria-label="その他のページ">
+  <div class="dh"><div class="t"><h2 style="padding-bottom:12px">その他</h2><button class="x" type="button" data-close aria-label="閉じる">×</button></div></div>
+  <div class="db">
+    <a href="#bosses" data-closego><svg class="ico"><use href="#i-crown"/></svg>ボス攻略<span>召喚に必要なもの・倒し方</span></a>
+    <a href="#start" data-closego><svg class="ico"><use href="#i-flag"/></svg>序盤ロードマップ<span>やることリスト</span></a>
+    <a href="#commands" data-closego><svg class="ico"><use href="#i-term"/></svg>コマンド<span>生物を出す・チート</span></a>
+    <a href="#notes" data-closego><svg class="ico"><use href="#i-pen"/></svg>メモ・お気に入り<span>自分用メモ</span></a>
+  </div>
+</dialog>
+<dialog id="dlg" aria-labelledby="dName"><div class="dh"><div class="t"><div><h2 id="dName"></h2><small id="dSub"></small></div><div style="display:flex"><button class="x" type="button" id="dFav" aria-pressed="false" aria-label="お気に入り">☆</button><button class="x" type="button" data-close aria-label="閉じる">×</button></div></div><nav class="jump" id="dJump" aria-label="この生物の項目"></nav></div><div class="db" id="dBody"></div></dialog>
+<dialog id="edlg"><div class="dh"><div class="t"><h2 id="eTitle" style="padding-bottom:12px">個体を登録</h2><button class="x" type="button" data-close aria-label="閉じる">×</button></div></div>
+  <form class="db" id="eForm">
+    <div class="form">
+      <label>種類<input type="text" id="eSp" list="spList" required autocomplete="off"></label>
+      <label>名前<input type="text" id="eName" required></label>
+      <label>性別<select id="eSex"><option>♂</option><option>♀</option></select></label>
+      <label>レベル<input type="number" id="eLv" min="1"></label>
+    </div>
+    <div class="form" id="eStats"></div>
+    <div class="form">
+      <label>変異（母方）<input type="number" id="eMm" min="0" value="0"></label>
+      <label>変異（父方）<input type="number" id="eMp" min="0" value="0"></label>
+      <label>父<input type="text" id="eFa" list="nameList"></label>
+      <label>母<input type="text" id="eMo" list="nameList"></label>
+    </div>
+    <label style="display:grid;gap:3px;font-size:13px;color:var(--mut)">メモ<input type="text" id="eNote"></label>
+    <div class="row"><button class="btn" type="submit">保存</button><button class="btn ghost" type="button" data-close>やめる</button><button class="btn warn" type="button" id="eDel">削除</button></div>
+  </form>
+</dialog>
+<datalist id="spList"></datalist><datalist id="nameList"></datalist>
+
+<script>
+{
+const MAPS=[["isl","アイランド"],["se","スコーチドアース"],["ctr","センター"],["abr","アベレーション"],["ext","エクスティンクション"],["ast","アストレオス"],["rag","ラグナロク"],["val","バルゲロ"],["lc","ロストコロニー"],["gen1","ジェネシス1"],["gen1o","ジェネシス1（海）"],["dt","ドラゴントピア"]];
+const MAPN=Object.fromEntries(MAPS);
+const PAIDMAP={ast:1,lc:1,dt:1};
+const TAME={KO:"昏睡",Passive:"手渡し",Special:"特殊",No:"テイム不可"};
+const TAMEX={KO:"気絶させてから、倒れている間にエサを食べさせる",Passive:"起きているところに、手からエサを渡して食べさせる（攻撃しない）",Special:"昏睡でも手渡しでもない独自の手順",No:"自分のものにはできません"};
+const foodsOf=c=>c.tm&&c.tm.f?c.tm.f.map(x=>x[0]).slice(0,5).join("、"):"";
+function tameFood(c){return c.tf||foodsOf(c)||[c.kibble,c.fav].filter(Boolean).join("、")}
+function howHTML(t){if(!t)return"";t=String(t);const N="①②③④⑤⑥⑦⑧⑨⑩",cut=[];let want=0;for(let i=0;i<t.length;i++){if(t[i]===N[want]&&!/[からと〜～をのまでへ]/.test(t[i+1]||"")){cut.push(i);want++}}if(cut.length<2)return`<p class="how">${esc(t)}</p>`;const pre=t.slice(0,cut[0]).trim(),parts=cut.map((c,k)=>t.slice(c+1,cut[k+1]??t.length).trim().replace(/\s*→\s*$/,""));return(pre?`<p class="how">${esc(pre)}</p>`:"")+`<ol class="hsteps">${parts.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`}
+function tameHead(c){const f=c.tame==="No"?"":tameFood(c);return`<dl class="tkv"><dt>テイム方法</dt><dd><span class="chip ${TCL[c.tame]||"no"}">${esc(TAME[c.tame]||"情報なし")}</span> ${esc(TAMEX[c.tame]||"")}</dd>${f?`<dt>テイムに使うエサ</dt><dd>${esc(f)}</dd>`:""}${c.lvr?`<dt>必要なレベル</dt><dd>プレイヤーLv${esc(c.lvr)}以上</dd>`:""}${c.tneed?`<dt>準備するもの</dt><dd>${esc(c.tneed)}</dd>`:""}${c.ttier?`<dt>レベルの段階</dt><dd>${esc(c.ttier)}</dd>`:""}${c.tfail?`<dt>失敗したとき</dt><dd>${esc(c.tfail)}</dd>`:""}</dl>${c.tuns&&c.tuns.length?`<p class="note" style="margin:6px 0 0">まだ確かでない点：${esc(c.tuns.join(" ／ "))}</p>`:""}${c.tchk?`<p class="note" style="margin:4px 0 0">テイム情報の確認日：${esc(c.tchk)}</p>`:""}${c.tgen&&c.tgen.length?`<details class="tgen" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">ドラゴントピアのドラゴン共通のルール</summary><ul class="blist">${c.tgen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}`}
+const TCL={KO:"ko",Passive:"ps",Special:"sp",No:"no"};
+const DIET={herbivore:"草食",carnivore:"肉食",omnivore:"雑食","omnivore?":"雑食",piscivore:"魚食",carrion:"腐肉食","carrion-feeder":"腐肉食","carrion feeder":"腐肉食",sanguinivore:"吸血",insectivore:"昆虫食",coprophagic:"糞食","bottom feeder":"底生",minerals:"鉱物",unknown:"不明","sweet tooth":"甘党","flame eater":"炎を食べる"};
+const DICON={"草食":["草","herb"],"肉食":["肉","meat"],"腐肉食":["肉","meat"],"吸血":["血","meat"],"雑食":["雑","omni"],"魚食":["魚","fish"],"昆虫食":["虫","omni"]};
+const TEMP={docile:"おとなしい",aggressive:"攻撃的","extremely aggressive":"とても攻撃的","highly aggressive":"とても攻撃的",territorial:"縄張り意識","extremely territorial":"強い縄張り意識",passive:"温厚",skittish:"臆病",fearful:"臆病",cowardly:"臆病",neutral:"中立",reactive:"反撃する",curious:"好奇心旺盛",friendly:"友好的",opportunistic:"機会をうかがう",defensive:"防御的",evasive:"逃げる",elusive:"逃げる",oblivious:"無頓着",languorous:"のんびり",patient:"辛抱強い",loyal:"忠実",naive:"無邪気",frenzied:"狂暴","nocturnally aggressive":"夜に攻撃的","short-tempered":"怒りっぽい",angry:"怒りっぽい",flippant:"気まぐれ",stupid:"おバカ","aggressively social":"群れると攻撃的"};
+const ST=["体力","スタミナ","酸素","食料","重量","近接攻撃","移動速度"];
+const RC={metal:"#8b8f99",crystal:"#7fd1e8",obsidian:"#3b2d4f",oil:"#141414","oil-vein":"#4a4a4a",silica:"#e6e0c8","black-pearl":"#5e3a8c",sulfur:"#e3c228",salt:"#f5f5f5",clay:"#b5652b",sand:"#e0c98f",silk:"#d6a6d6",cactus:"#5aa34a",sap:"#b8862f","element-ore":"#e0399b","element-shard":"#e0399b","element-dust":"#ef70b6",alchemy:"#b46ee8","gem-blue":"#2f6fe0","gem-green":"#30b04a","gem-red":"#d23030","organic-polymer":"#6a8f3b","gas-vein":"#a5b56b",gas:"#a5b56b","charge-node":"#38e0d0",keratin:"#c8a46a","water-vein":"#3a8ee6","rare-flower":"#e66fa8",mushroom:"#a0522d",honey:"#f0a020",ambergris:"#c9b07a",cement:"#9a9a8a",beaver:"#7a5230","plant-r":"#d65a8f","plant-y":"#d6c25a",rockarrot:"#e07b2c",savoroot:"#c9a65a"};
+const RJ={metal:"金属",crystal:"水晶",obsidian:"黒曜石",oil:"原油","oil-vein":"油田",silica:"シリカ真珠","black-pearl":"黒真珠",sulfur:"硫黄",salt:"塩",clay:"粘土",sand:"砂",silk:"絹",cactus:"サボテンの樹液",sap:"樹液","element-ore":"エレメント鉱石","element-shard":"エレメントシャード","element-dust":"エレメントダスト",alchemy:"Alchemy Crystal","gem-blue":"青い宝石","gem-green":"緑の宝石","gem-red":"赤い宝石","organic-polymer":"有機ポリマー","gas-vein":"ガス田",gas:"凝縮されたガス","charge-node":"充電式発信機",keratin:"ケラチン","water-vein":"水脈","rare-flower":"レアフラワー",mushroom:"レアマッシュルーム",honey:"ハチの巣",ambergris:"アンバーグリス",cement:"セメント",beaver:"カストロイデスのダム","plant-r":"レア植物","plant-y":"植物Y",rockarrot:"ニンジン",savoroot:"ジャガイモ"};
+const RK={honey:"はちのす はちみつ",sand:"すな",sap:"じゅえき",salt:"しお",clay:"ねんど",silk:"きぬ",mushroom:"きのこ まっしゅるーむ",keratin:"けらちん","rare-flower":"はな れあふらわー","oil-vein":"ゆでん",alchemy:"あるけみー",cactus:"さぼてん","water-vein":"すいみゃく みず","gas-vein":"がすでん",gas:"がす",beaver:"びーばー だむ",ambergris:"あんばーぐりす","charge-node":"じゅうでん"};
+const RGRP=[["鉱石・宝石",["metal","crystal","obsidian","silica","black-pearl","sulfur","salt","clay","sand","gem-blue","gem-green","gem-red","element-ore","element-shard","element-dust","alchemy","keratin","organic-polymer","ambergris","charge-node"]],["油・水・ガス",["oil","oil-vein","water-vein","gas-vein","gas"]],["植物・その他",["rare-flower","mushroom","honey","sap","silk","cactus","beaver","cement","plant-r","plant-y","rockarrot","savoroot"]]];
+const OBC={Red:["赤","#d23a2a"],Green:["緑","#2f9e4a"],Blue:["青","#2f6fe0"],Corrupted:["汚染","#8a2fd0"]};
+/* key, name, best creatures, tool, tip, search words, data keys */
+const GUIDE=[
+["metal","金属","アンキロサウルス（金属の重さ-85%）、マグマサウルス、ロックエレメンタル、水中ならダンクルオステウス","金属のピッケル（つるはし）。上位品質なら生物並みに取れる。採掘ドリルも有効","山頂や崖、溶岩地帯の光る岩。普通の石より金属の多い大きな岩を狙う","きんぞく 金属鉱石 インゴット"],
+["stone","石・火打石","ドエディクルス（石の重さ軽減）、アンキロサウルス、ロックエレメンタル","ピッケルで火打石多め、斧で石多め","川辺や海岸の丸い岩","いし フリント"],
+["wood","木材","マンモス、テリジノサウルス、カストロイデス（ビーバー）","金属の斧、チェーンソー","レッドウッドの巨木はチェーンソーか生物で","もくざい き"],
+["thatch","わら","テリジノサウルス、カストロイデス、ブロントサウルス","ピッケルで木を叩くとわらが多い","","わら"],
+["fiber","繊維","テリジノサウルス、モスコプス、メガテリウム、ラベジャー","金属の鎌。手で摘むより大幅に多い","草むらや茂み","せんい"],
+["berry","ベリー・種","ブロントサウルス、ステゴサウルス、トリケラトプス、イグアノドン","手で茂みを摘む","ナルコベリーは麻酔薬の材料","べりー たね ナルコベリー メジョベリー"],
+["crystal","水晶","アンキロサウルス、ロックエレメンタル、ドエディクルス","金属のピッケル","寒い山や洞窟の白い結晶","すいしょう クリスタル"],
+["obsidian","黒曜石","アンキロサウルス、ドエディクルス、マグマサウルス","金属のピッケル","火山や高い山の黒い岩","こくようせき"],
+["oil","原油（オイル）","海底の原油の岩はダンクルオステウスかピッケル。トゥソテウティス・バシロサウルスの死骸からも大量","ピッケル","雪原の黒い岩、海底。油田には原油ポンプを置く","げんゆ オイル 石油 ゆでん",["oil","oil-vein"]],
+["silica","シリカ真珠","海底の貝殻（シリカ）をピッケルで。アンモナイトやウナギ系の死骸からも","ピッケル","浅い海の底の白い貝","シリカパール しんじゅ"],
+["black-pearl","黒真珠","深海の黒い貝殻、トゥソテウティス・ウミサソリの死骸","ピッケル・剥ぎ取り","深海。危険な生物が多い","ブラックパール くろしんじゅ"],
+["hide","皮・キチン・ケラチン","皮はサーベルタイガー、キチンとケラチンはメガテリウム（虫を倒すと強化）が定番","斧で死骸を叩くと皮が多い","大型の死骸からまとめて","かわ キチン ケラチン 毛皮",["keratin"]],
+["cement","セメント","ベールゼブフォ（虫を食べると作る）、アフリカマイマイ（置いておくと作る）、野生のビーバーダム","すり鉢でキチン＋石から作る","","セメント",["cement","beaver"]],
+["organic-polymer","有機ポリマー","カイルクペンギンやカマキリの死骸","剥ぎ取り","アベレーションなどは地面の採取ポイント","ゆうきぽりまー ポリマー"],
+["sulfur","硫黄","","金属のピッケル","洞窟や火山の黄色い硫黄岩。取れるマップは下の一覧で確認","いおう"],
+["element","エレメント","","ピッケル","エクスティンクションはエレメントダスト、アベレーションはエレメント鉱石、ほかのマップはエレメントシャード。ボスでも入手","エレメント",["element-ore","element-shard","element-dust"]],
+["gem","宝石（青・緑・赤）","","金属のピッケル","アベレーションなどの宝石の結晶。地図で場所を確認","ほうせき ジェム",["gem-blue","gem-green","gem-red"]]
+];
+const STEPS=[["素手で集める","繊維・木・わら・石・火打石"],["石の道具","石のピッケルと石の斧"],["たき火と松明","肉を焼く。寒さと暗さ対策"],["布の服","防具がないと序盤は死にやすい"],["寝袋を置く","復活地点"],["わらの小屋","寝る場所と収納箱を囲う"],["パチンコか弓","気絶テイム用"],["初めてのテイム","ドードーかパラサウロロフスで練習"],["すり鉢とすりこぎ","麻酔薬・火薬・薬"],["木の拠点","鍵付きドアで守る"],["麻酔矢","トリケラトプスやユタラプトルを狙える"],["鍛冶台と金属","金属の道具。アンキロサウルスで金属集め"],["石の拠点","序盤卒業"]];
+const CMDS=[["基本",[["EnableCheats パスワード","サーバーで管理者になる"],["cheat God","無敵"],["cheat InfiniteStats","体力・スタミナ・空腹が減らない"],["cheat LeaveMeAlone","God と InfiniteStats を一度にオン"],["cheat ShowMyAdminManager","管理メニュー"]]],["移動",[["cheat Fly","飛べる"],["cheat Walk","Fly・Ghost を解除"],["cheat Ghost","壁をすり抜ける"],["cheat SetPlayerPos 0 0 0","座標を指定してテレポート"]]],["生物",[["cheat ForceTame","見ている生物を即テイム"],["cheat DestroyWildDinos","野生生物を消して再出現"],["cheat DoTame","見ている生物をテイム（GMSummon で出した後など）"]]],["アイテム・その他",[["cheat GFI MetalIngot 100 0 0","アイテム（名前の一部・数・品質・設計図か）"],["cheat GiveEngrams","エングラムを全部覚える"],["cheat AddExperience 10000 0 0","経験値を足す"],["cheat SetTimeOfDay 12:00","時間を変える"]]]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lc=(d,k)=>k?(d[String(k).toLowerCase()]||k):"";
+const hm=s=>{if(!s)return"—";s=Math.round(s);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+"日":"")+(h?h+"時間":"")+(m&&!d?m+"分":"")||"1分未満"};
+const ms=s=>{s=Math.round(s);if(s>=3600)return hm(s);const m=Math.floor(s/60),x=s%60;return(m?m+"分":"")+(x||!m?x+"秒":"")};
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem("ark2."+k));localStorage.setItem("ark2."+k,JSON.stringify(v))}catch(e){return null}};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+/* search normaliser: hiragana→katakana, ヴ→バ行, drop long marks / dots / spaces */
+const nz=s=>String(s||"").toLowerCase().normalize("NFKC").replace(/[ぁ-ゖ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0x60)).replace(/ヴァ/g,"バ").replace(/ヴィ/g,"ビ").replace(/ヴェ/g,"ベ").replace(/ヴォ/g,"ボ").replace(/ヴ/g,"ブ").replace(/[ー・\s（）()「」\-_.,、:]/g,"");
+const LVS=[30,60,90,120,150,180];
+const presetsHTML=(sel,vals,unit)=>vals.map(v=>`<button class="f sm" type="button" data-set="${sel}:${v}">${unit==="x"?"×"+v:v}</button>`).join("");
+document.querySelector("#taming .presets").innerHTML='<span class="note" style="margin:0;align-self:center">Lv</span>'+presetsHTML("#tcLv",LVS)+'<span class="note" style="margin:0 0 0 8px;align-self:center">倍率</span>'+presetsHTML("#tcMul",[1,2,3,5],"x");
+
+/* ---------- storage: db per person, localStorage fallback ---------- */
+const S={dinos:ls("dinos")||[],timers:ls("timers")||[],favs:ls("favs")||[],steps:ls("steps")||[],memo:ls("memo")||""};
+const recent=ls("recent")||[];
+let dbRef=null;const pend={};
+async function initDb(){
+  try{
+    const db=await window.claude?.use?.("db");const user=await window.claude?.use?.("user");
+    const id=db&&user?await user.id():null;
+    if(!id){$("#sync").textContent="このブラウザに保存中（ほかの端末へは下の「バックアップ」で移せます）";return}
+    dbRef=db.collection("data/users/"+id);
+    for(const k of Object.keys(S)){
+      const snap=await dbRef.doc(k).get();
+      if(snap.exists){S[k]=snap.data().v;ls(k,S[k])}
+      else if((Array.isArray(S[k])&&S[k].length)||(typeof S[k]==="string"&&S[k])) await dbRef.doc(k).set({v:S[k]});
+    }
+    $("#sync").textContent="アカウントに保存中（どの端末でも同じデータ）";
+    renderAll();
+  }catch(e){$("#sync").textContent="このブラウザに保存中"}
+}
+function save(k){
+  ls(k,S[k]);
+  if(!dbRef)return;
+  clearTimeout(pend[k]);
+  pend[k]=setTimeout(async()=>{try{await dbRef.doc(k).set({v:S[k]})}catch(e){$("#sync").textContent="同期できませんでした（このブラウザには保存済み）"}},600);
+}
+
+/* ---------- data ---------- */
+let C=[],CI={},RIDX={};const MC={};
+async function loadMap(id){if(!MC[id]){const r=await fetch("data/map-"+id+".json");MC[id]=await r.json()}return MC[id]}
+const nm=c=>c.ja||c.id;const sub=c=>c.yomi?"読み："+c.yomi+"（ゲーム内は英語表記）":c.id;
+const MAPEN={"The Island":"アイランド","Scorched Earth":"スコーチドアース","The Center":"センター","Aberration":"アベレーション","Extinction":"エクスティンクション","Astraeos":"アストレオス","Ragnarok":"ラグナロク","Valguero":"バルゲロ","Lost Colony":"ロストコロニー","Genesis: Part 1":"ジェネシス1","Dragontopia":"ドラゴントピア"};
+const whereOf=c=>c.where||(c.dlc?c.dlc.split(/,\s*/).filter(x=>MAPEN[x]).map(x=>MAPEN[x]).join("・"):"");
+const typeOf=c=>c.ride==="Swimming"||/Fish|Aquatic/.test(c.grp||"")?"water":c.fly||c.ride==="Flying"||/Aerial/.test(c.grp||"")?"air":"land";
+const TYPEJ={land:"陸",air:"飛行",water:"水中"};
+const rideable=c=>/^(yes|flying|swimming)$/i.test(c.ride||"");
+const asaTime=c=>{const t=Date.parse(String(c.asa||"").replace(/(\d)(st|nd|rd|th)/,"$1"));return isNaN(t)?0:t};
+const isNew=c=>Date.now()-asaTime(c)<1000*86400*60;
+const dIcon=c=>DICON[lc(DIET,c.diet)]||[(lc(DIET,c.diet)||"？").slice(0,1),"oth"];
+const mapsText=c=>{if(!c.maps.length)return whereOf(c)||"通常スポーンなし";const n=c.maps.map(m=>MAPN[m]+(c.vm&&c.vm[m]?"（亜種）":""));return n.length>3?n.slice(0,3).join("・")+" ほか"+(n.length-3):n.join("・")};
+
+/* ---------- map drawing (in-game lat/lon; the map picture covers m.bb = [lat0,lat1,lon0,lon1]) ---------- */
+const FR0=[0,100,0,100],frOf=m=>m&&m.bb||FR0,v0=fr=>({z:1,cx:(fr[2]+fr[3])/2,cy:(fr[0]+fr[1])/2});
+function geo(cv){const r=cv.getBoundingClientRect(),W=r.width,H=r.height,pad=30,S2=Math.min(W,H)-pad-8;return{W,H,pad,S2}}
+function viewXY(cv,v,fr=FR0){const {pad,S2}=geo(cv),z=v.z,sx=(fr[3]-fr[2])/z,sy=(fr[1]-fr[0])/z,x0=v.cx-sx/2,y0=v.cy-sy/2,kx=S2/sx,ky=S2/sy;return{pad,S2,kx,ky,x0,y0,sx,sy,X:lo=>pad+(lo-x0)*kx,Y:la=>pad+(la-y0)*ky,LO:px=>x0+(px-pad)/kx,LA:py=>y0+(py-pad)/ky}}
+const IMG={};let imgOn=ls("mimg")!==false;
+function mapImg(id){if(!id||!imgOn)return null;let im=IMG[id];if(!im){im=IMG[id]=new Image();im.decoding="async";im.onload=redrawMaps;im.onerror=()=>{im.bad=1;redrawMaps()};im.src="img/map-"+id+".webp"}return im.complete&&im.naturalWidth&&!im.bad?im:null}
+function imgLoading(id){const im=imgOn&&IMG[id];return!!(im&&!im.complete&&!im.bad)}
+function drawMap(cv,o){syncMv();
+  const {W,H}=geo(cv),dpr=devicePixelRatio||1;if(!W)return;
+  cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const cs=getComputedStyle(cv),ink=cs.color,landC=cs.outlineColor,paper=cs.columnRuleColor;
+  const fr=o.fr||FR0,v=o.view||v0(fr),{pad,S2,kx,x0,y0,sx,sy,X,Y}=viewXY(cv,v,fr),im=o.img,k=kx;
+  g.save();g.beginPath();g.rect(pad,pad,S2,S2);g.clip();
+  if(im){g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(im,X(fr[2]),Y(fr[0]),X(fr[3])-X(fr[2]),Y(fr[1])-Y(fr[0]))}
+  else if(o.land){g.fillStyle=landC;g.beginPath();const r=1.35*k;for(const p of o.land){const x=X(p[1]),y=Y(p[0]);if(x<-r||y<-r||x>W+r||y>H+r)continue;g.moveTo(x+r,y);g.arc(x,y,r,0,7)}g.fill()}
+  const step=sx<=25?2:sx<=50?5:10;
+  g.strokeStyle=im?"rgba(255,255,255,.28)":"rgba(127,127,127,.33)";g.lineWidth=1;g.beginPath();
+  for(let i=Math.ceil(x0/step)*step;i<=x0+sx;i+=step){g.moveTo(X(i),pad);g.lineTo(X(i),pad+S2)}
+  for(let i=Math.ceil(y0/step)*step;i<=y0+sy;i+=step){g.moveTo(pad,Y(i));g.lineTo(pad+S2,Y(i))}
+  g.stroke();
+  if(o.rects){g.fillStyle="rgba(217,84,30,.36)";g.strokeStyle="rgba(217,84,30,.9)";g.lineWidth=1.2;for(const q of o.rects){const x=X(q[1]),y=Y(q[0]),w=Math.max(3,X(q[3])-x),h=Math.max(3,Y(q[2])-y);g.fillRect(x,y,w,h);g.strokeRect(x,y,w,h)}}
+  if(o.layers){const pr=Math.min(6,2.4+(v.z-1)*.7),tr=pr*1.45,cf=o.cf||"";for(const L of o.layers){g.fillStyle=L.c;
+    if(cf!=="in"){g.beginPath();for(const p of L.p){if(p[2])continue;const x=X(p[1]),y=Y(p[0]);if(x<-5||y<-5||x>W+5||y>H+5)continue;g.moveTo(x+pr,y);g.arc(x,y,pr,0,7)}g.fill();if(im){g.strokeStyle="rgba(0,0,0,.8)";g.lineWidth=1;g.stroke()}else if(L.s){g.strokeStyle=ink;g.lineWidth=.7;g.globalAlpha=.55;g.stroke();g.globalAlpha=1}}
+    if(cf!=="out"){g.beginPath();let any=0;for(const p of L.p){if(!p[2])continue;const x=X(p[1]),y=Y(p[0]);if(x<-7||y<-7||x>W+7||y>H+7)continue;any=1;g.moveTo(x,y-tr);g.lineTo(x+tr*.95,y+tr*.72);g.lineTo(x-tr*.95,y+tr*.72);g.closePath()}if(any){g.fill();g.strokeStyle=im?"#000":ink;g.lineWidth=im?1.1:.9;g.globalAlpha=.85;g.stroke();g.globalAlpha=1}}}}
+  if(o.caves)for(const c of o.caves){const x=X(c.lo),y=Y(c.la);g.beginPath();g.arc(x,y,6.5,0,7);g.fillStyle=paper;g.fill();g.lineWidth=2.2;g.strokeStyle=ink;g.stroke();g.beginPath();g.arc(x,y,2.4,0,7);g.fillStyle=ink;g.fill()}
+  if(o.marks)for(const m of o.marks){const x=X(m[1]),y=Y(m[0]);g.lineWidth=2;g.strokeStyle=paper;
+    if(m[2]==="obelisk"){const oc=OBC[String(m[3]).split(" ")[0]]||["","#888"];g.fillStyle=oc[1];g.beginPath();g.moveTo(x,y-9);g.lineTo(x+6,y);g.lineTo(x,y+9);g.lineTo(x-6,y);g.closePath();g.stroke();g.fill();g.font="bold 12px sans-serif";g.fillStyle=ink;g.fillText(oc[0],x+8,y+4)}
+    else{g.fillStyle=ink;g.beginPath();g.rect(x-3.5,y-3.5,7,7);g.stroke();g.fill()}}
+  if(o.mark){const x=X(o.mark[1]),y=Y(o.mark[0]);g.strokeStyle="#d9541e";g.lineWidth=3;g.beginPath();g.arc(x,y,10,0,7);g.moveTo(x-17,y);g.lineTo(x-6,y);g.moveTo(x+6,y);g.lineTo(x+17,y);g.moveTo(x,y-17);g.lineTo(x,y-6);g.moveTo(x,y+6);g.lineTo(x,y+17);g.stroke()}
+  g.restore();
+  g.fillStyle=ink;g.font="11px sans-serif";g.textAlign="center";
+  for(let i=Math.ceil(x0/step)*step;i<=x0+sx;i+=step){const x=X(i);if(x>pad+8&&x<pad+S2-8&&(S2>340||i%20===0||v.z>1))g.fillText(i,x,pad-6)}
+  g.textAlign="right";
+  for(let i=Math.ceil(y0/step)*step;i<=y0+sy;i+=step){const y=Y(i);if(y>pad+8&&y<pad+S2-4&&(S2>340||i%20===0||v.z>1))g.fillText(i,pad-4,y+4)}
+  g.textAlign="left";g.font="11px sans-serif";g.fillText("経度→",pad+S2-34,11);g.save();g.translate(10,pad+S2);g.rotate(-Math.PI/2);g.fillText("緯度→",0,0);g.restore();
+}
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const layerOf=(k,m)=>{const c=RC[k]||"#999999",l=lum(c);return{p:m.res[k].p,c,s:l<.3||l>.82}};
+function landOf(m){if(m._land)return m._land;const s=new Set(),out=[];const add=(a,b)=>{const key=a+","+b;if(!s.has(key)){s.add(key);out.push([a,b])}};for(const k in m.res)for(const p of m.res[k].p)add(p[0],p[1]);for(const k in m.spawn)for(const q of m.spawn[k].r.slice(0,6)){if((q[2]-q[0])*(q[3]-q[1])<400)for(let a=Math.ceil(q[0]);a<=q[2];a+=2)for(let b=Math.ceil(q[1]);b<=q[3];b+=2)add(a,b)}return m._land=out}
+const caveSplit=m=>m.cave==="wiki"||m.cave==="est";
+function caveNote(m){return m.cave==="est"?"●＝地上、▲＝洞窟の中の素材（推定）。ゲームデータの「洞窟の中の補給物資」と「洞窟の生物の出現場所」の近くを洞窟の中としています。大きな洞窟だけなので、小さな洞窟の中の素材は ● のことがあります。":m.cave==="wiki"?"●＝地上、▲＝洞窟の中の素材（wiki の洞窟の印をもとに判定。洞窟の入口付近は分かれ目がずれることがあります）。":m.cave==="none"?"このマップには洞窟がないため、素材はすべて地上です（ゲームデータに洞窟のエリアがありません）。":m.cave==="unknown"?"このマップは素材が洞窟の中か外かを判定できるデータがありません。◉の洞窟の入口を目安にしてください。":""}
+function srcNote(m){return(m.src==="game"?"素材の点はゲームデータ（ver 1.101）から読み出した、ノードが出る場所です（今あるかどうかではありません）。":m.src==="mix"?"金属・水晶・黒曜石・原油・シリカ真珠は wiki、ほかはゲームデータ（ver 1.101）の位置です。":"")+caveNote(m)+"◆＝オベリスク"+((m.marks||[]).some(x=>x[2]==="tower")?"、■＝見張り塔":"")+((m.caves||[]).length?"、◉＝洞窟の入口":"")+"。"}
+
+/* ---------- searchable creature picker ---------- */
+function picker(el,{items,onPick,ph,allowEmpty}){
+  el.innerHTML=`<input type="search" autocomplete="off" placeholder="${esc(ph)}" aria-label="${esc(ph)}" id="${el.id}In"><div class="pl" role="listbox" hidden></div>`;
+  const inp=el.firstChild,pl=el.lastChild;
+  const show=()=>{const q=nz(inp.value===nm(CI[el.dataset.id]||{})?"":inp.value);const L=items().filter(c=>!q||c._s.includes(q));L.sort((a,b)=>(nz(nm(b)).startsWith(q)?1:0)-(nz(nm(a)).startsWith(q)?1:0));pl.innerHTML=L.slice(0,50).map(c=>`<button type="button" role="option" data-pk="${esc(c.id)}">${esc(nm(c))}<small>${esc(c.yomi||c.id)}</small></button>`).join("")||'<p class="note">見つかりません</p>';pl.hidden=false};
+  const choose=id=>{el.dataset.id=id;inp.value=id&&CI[id]?nm(CI[id]):"";pl.hidden=true;onPick(id)};
+  inp.addEventListener("focus",()=>{inp.select();show()});
+  inp.addEventListener("input",show);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=pl.querySelector("[data-pk]");if(b){e.preventDefault();choose(b.dataset.pk);inp.blur()}}else if(e.key==="Escape"){pl.hidden=true;inp.blur()}else if(e.key==="ArrowDown"){const b=pl.querySelector("[data-pk]");if(b){e.preventDefault();b.focus()}}});
+  pl.addEventListener("keydown",e=>{const b=e.target.closest("[data-pk]");if(!b)return;if(e.key==="ArrowDown"){e.preventDefault();(b.nextElementSibling||b).focus()}else if(e.key==="ArrowUp"){e.preventDefault();(b.previousElementSibling||inp).focus()}else if(e.key==="Escape"){pl.hidden=true;inp.focus()}});
+  pl.addEventListener("pointerdown",e=>e.preventDefault());
+  pl.addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(b){choose(b.dataset.pk);inp.blur()}});
+  el.addEventListener("focusout",()=>setTimeout(()=>{if(el.contains(document.activeElement))return;pl.hidden=true;if(allowEmpty&&!inp.value.trim()&&el.dataset.id){choose("")}else inp.value=el.dataset.id&&CI[el.dataset.id]?nm(CI[el.dataset.id]):""},150));
+  return{set(id){el.dataset.id=id||"";inp.value=id&&CI[id]?nm(CI[id]):""},get:()=>el.dataset.id||""};
+}
+
+/* ---------- taming calculator (wiki Module:TamingTable formulas) ---------- */
+function tameCalc(c,L,mult){
+  const t=c.tm;if(!t)return null;
+  L=Math.max(1,Math.round(L||1));mult=mult>0?mult:1;
+  const aff=t.a[0]+t.a[1]*L,ko=!t.nv;let torpor=0,tdps=0;
+  if(ko&&t.t){torpor=t.t[0]+t.t[1]*(L-1);const d0=t.t[2];tdps=d0?d0+Math.exp(0.800403041*Math.log(L-1))/(22.39671632/d0):0}
+  const rows=t.f.map(([name,fv0,fa0])=>{
+    const fa=(t.cu?fa0:fa0*(t.wa||1)*4)*mult,fv=fv0*(t.wf||1);
+    const n=Math.ceil(aff/fa);let sec=t.ci?t.ci*n:Math.ceil(n*fv/t.fc);if(t.rc)sec*=t.rc;
+    const r={name,n,sec};
+    if(ko){const need=Math.max(0,Math.ceil(tdps*sec-torpor));r.berry=tdps?Math.ceil(need/(7.5+3*tdps)):0;r.narc=tdps?Math.ceil(need/(40+8*tdps)):0;r.bio=tdps?Math.ceil(need/(80+16*tdps)):0;
+      const te=t.ie?1/(1+n*t.ie/(fa0*mult)):1;r.te=te;r.lv=L+Math.floor(L*te/2)}
+    else r.iv=n>1?(t.ci||sec/(n-1)):0;
+    return r});
+  return{ko,torpor,tdps,rows,t,L};
+}
+const pct=te=>(Math.floor(te*1000)/10).toFixed(1);
+function tameHTML(c,L,mult){
+  const R=tameCalc(c,L,mult);if(!R)return`<p class="note">${c.how?"エサの数や時間の計算データはありません。上の手順でテイムします。":"この生物のテイム計算データはありません。"}</p>`;
+  const b=R.rows[0];
+  let h=`<div class="hero"><div class="big food"><span>いちばん良いエサ</span><b>${esc(b.name)}</b></div><div class="big"><span>必要な数</span><b>${b.n}<small>個</small></b></div><div class="big"><span>かかる時間</span><b>${ms(b.sec)}</b></div>`;
+  h+=R.ko?`<div class="big hot"><span>テイム後のレベル</span><b>Lv ${b.lv}</b><em>効率 ${pct(b.te)}%</em></div></div>`:`<div class="big hot"><span>エサやりの間隔</span><b>${b.iv?ms(b.iv):"—"}</b><em>${c.tame==="Special"?"手順の中でエサをあげる数の目安":"手渡しテイム"}</em></div></div>`;
+  const nk=R.ko&&c.tame==="Special";
+  if(nk)h+=`<p class="how" style="margin-top:4px">気絶は麻酔矢ではなく、上の手順（挑戦）で起こします。数と時間は、倒れたあとエサを食べさせる段階の目安です。</p>`;
+  if(R.ko&&!nk){
+    const T=R.torpor,hv=R.t.hv;
+    if(R.tdps)h+=`<p class="lbl">気絶を保つのに必要な量（この時間の場合）</p><div class="weap"><div><b>${b.berry}</b><span>ナルコベリー</span></div><div><b>${b.narc}</b><span>麻酔薬</span></div><div><b>${b.bio}</b><span>バイオトキシン</span></div><div><b>${ms(T/R.tdps)}</b><span>放っておくと起きるまで</span></div></div>`;
+    const W=hv?[["バリスタの矢","ballistaBolt"],["投石機の岩","boulder"],["ロケット弾","rocket"],["誘導ミサイル","homingRocket"],["大砲の弾","cannonball"]].filter(([n,k])=>hv[k]).map(([n,k])=>[n,Math.ceil(T/hv[k])]):[["木の棍棒",10],["パチンコ",24.5],["麻酔矢（弓）",90],["麻酔矢（クロスボウ）",157.5],["麻酔弾（ロングネック）",221],["電撃麻酔弾",442]].map(([n,v])=>[n,Math.ceil(T/v)]);
+    h+=`<p class="lbl">気絶させるのに必要な数（気絶値 ${Math.round(T).toLocaleString()}・胴体に当てた場合）${hv?"<br><span class=\"note\">重火器でしか気絶しません</span>":""}</p><div class="weap">${W.map(([n,v])=>`<div><b>${v}</b><span>${esc(n)}</span></div>`).join("")}</div>`;
+    if(R.tdps)h+=`<p class="note">気絶値は毎秒約 ${R.tdps.toFixed(2)} 減る。ナルコベリーは ${Math.round(75/R.tdps)/10+3} 秒ごと、麻酔薬は ${Math.round(400/R.tdps)/10+5} 秒ごとが目安。頭に当てると少ない数で倒れます。</p>`;
+  }
+  if(R.rows.length>1){
+    h+=`<p class="lbl">エサ別の比較</p><div class="scroll"><table><thead><tr><th>エサ</th><th class="num">個数</th><th class="num">時間</th>${R.ko?`${nk?"":`<th class="num">ナルコベリー</th><th class="num">麻酔薬</th>`}<th class="num">効率</th><th class="num">テイム後</th>`:`<th class="num">間隔</th>`}</tr></thead><tbody>`;
+    h+=R.rows.map((r,i)=>`<tr class="${i===0?"first":""}"><td>${esc(r.name)}</td><td class="num">${r.n}</td><td class="num">${ms(r.sec)}</td>${R.ko?`${nk?"":`<td class="num">${r.berry}</td><td class="num">${r.narc}</td>`}<td class="num">${pct(r.te)}%</td><td class="num">Lv${r.lv}</td>`:`<td class="num">${r.iv?ms(r.iv):"—"}</td>`}</tr>`).join("");
+    h+=`</tbody></table></div>`;
+  }
+  h+=`<p class="note" style="margin-top:8px">${R.ko?"テイム効率は攻撃を受けずに食べきった場合の目安。":"驚かせたり攻撃したりすると進まなくなります。"}公式設定の値です。サーバー倍率で変わります。</p>`;
+  return h;
+}
+function syncPresets(){document.querySelectorAll("[data-set]").forEach(b=>{const[s,v]=b.dataset.set.split(":");const el=$(s);b.setAttribute("aria-pressed",String(!!el&&+el.value===+v))})}
+
+/* ---------- creature list ---------- */
+let fy="",fRide=false,fFav=false;
+function opts(sel,first,list){sel.innerHTML=(first!=null?`<option value="">${esc(first)}</option>`:"")+list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}
+function card(c){const[d,cl]=dIcon(c);return`<button class="card" type="button" data-d="${esc(c.id)}"><span class="dt d-${cl}" aria-hidden="true">${esc(d)}</span><b class="cn">${esc(nm(c))}</b>${S.favs.includes(c.id)?'<span class="star" aria-label="お気に入り">★</span>':""}<span class="en">${esc(c.yomi?"読み："+c.yomi:c.id)}</span><span class="row">${isNew(c)?'<span class="chip new">NEW</span>':""}<span class="chip ${TCL[c.tame]||"no"}">${esc(TAME[c.tame]||"情報なし")}</span>${c.boss?'<span class="chip">ボス</span>':""}${typeOf(c)!=="land"?`<span class="chip">${TYPEJ[typeOf(c)]}</span>`:""}${rideable(c)?'<span class="chip">騎乗</span>':""}${c.paid?`<span class="chip p">${esc(c.paid.replace(/^有料(DLC|マップ限定): /,"有料: "))}</span>`:""}</span><span class="cm">${esc(mapsText(c))}</span></button>`}
+const RESLIST=()=>{const used=new Set(GUIDE.flatMap(g=>g[6]||[g[0]]));return[...GUIDE.map(g=>({k:g[0],name:g[1],keys:g[6]||[g[0]],g,s:g[1]+" "+g[5]})),...Object.keys(RJ).filter(k=>!used.has(k)&&RIDX[k]).map(k=>({k,name:RJ[k],keys:[k],g:null,s:RJ[k]+" "+(RK[k]||"")}))]};
+function resHits(q){if(!q)return[];return RESLIST().filter(r=>nz(r.s).includes(q))}
+function filtersOn(){return[$("#fMap").value,$("#fTame").value,$("#fDiet").value,$("#fSort").value,!$("#fPaid").checked].filter(Boolean).length}
+function renderDinos(){
+  const q=nz($("#q").value),fm=$("#fMap").value,ft=$("#fTame").value,fd=$("#fDiet").value,paid=$("#fPaid").checked;
+  let r=C.filter(c=>(!q||c._s.includes(q))&&(!fm||c.maps.includes(fm))&&(!ft||c.tame===ft)&&(!fd||lc(DIET,c.diet)===lc(DIET,fd))&&(!fy||typeOf(c)===fy)&&(!fRide||rideable(c))&&(paid||!c.paid)&&(!fFav||S.favs.includes(c.id)));
+  if($("#fSort").value==="new")r=[...r].sort((a,b)=>asaTime(b)-asaTime(a));
+  else if(q)r=[...r].sort((a,b)=>(nz(nm(b)).startsWith(q)?1:0)-(nz(nm(a)).startsWith(q)?1:0));
+  const rh=resHits(q),fn=filtersOn();
+  $("#fN").textContent=fn?"（"+fn+"）":"";
+  $("#fClr").hidden=!(fn||fy||fRide||fFav||q);
+  $("#dcount").textContent=r.length+" 種類（全 "+C.length+"）"+(rh.length?"・素材 "+rh.length+" 件":"");
+  $("#dlist").innerHTML=rh.map(g=>`<button class="card" type="button" data-res="${esc(g.k)}"><span class="dt d-res" aria-hidden="true">素</span><b class="cn">${esc(g.name)}</b><span class="en">素材</span><span class="row">${g.g&&g.g[2]?`<span class="chip">おすすめ：${esc(g.g[2].split("、")[0])}</span>`:""}</span><span class="cm">集め方と多い場所を見る →</span></button>`).join("")+(r.length?r.map(card).join(""):rh.length?"":'<div class="empty">見つかりませんでした。カタカナ・ひらがな・英語名のどれでも探せます。条件を付けている場合はクリアしてみてください。</div>');
+  const fv=C.filter(c=>S.favs.includes(c.id)),rc=recent.filter(id=>CI[id]);
+  $("#recent").innerHTML=(rc.length?'<span class="lab">最近見た</span>'+rc.map(id=>`<button class="f sm" type="button" data-d="${esc(id)}">${esc(nm(CI[id]))}</button>`).join(""):"")+(fv.length?'<span class="lab" style="margin-left:8px">★</span>'+fv.map(c=>`<button class="f sm" type="button" data-d="${esc(c.id)}">${esc(nm(c))}</button>`).join(""):"");
+  $("#recent").hidden=!(rc.length||fv.length);
+}
+/* ---------- bosses ---------- */
+let BG={},bsMap="";
+const bossName=id=>(CI[id]?nm(CI[id]):(BG[id]&&BG[id].ja)||id).replace(/（ボス）$/,"");
+const lvText=v=>!v?"":/^\d+$/.test(String(v))?"プレイヤーLv"+v+"以上":String(v);
+const ulist=a=>a&&a.length?`<ul class="blist">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+function bossHTML(g,id,inDetail){
+  const kv=[["マップ",(g.maps||[]).join("・")],["戦う場所",g.where],["持ち込み制限",g.limits],["ボスの特徴",g.boss]].filter(x=>x[1]);
+  let h=kv.length?`<dl class="kv">${kv.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl>`:"";
+  if(g.summon&&g.summon.length)h+=`<h4 class="bh">召喚に必要なもの</h4><div class="sum">${g.summon.map(s=>`<div class="srow"><b>${esc(s.diff||"")}</b><span>${esc(s.items||"—")}</span>${s.lv?`<em>${esc(lvText(s.lv))}</em>`:""}</div>`).join("")}</div>`;
+  if(g.fight&&g.fight.length)h+=`<h4 class="bh">攻撃と動き</h4>${ulist(g.fight)}`;
+  if(g.tips&&g.tips.length)h+=`<h4 class="bh">攻略のコツ</h4>${ulist(g.tips)}`;
+  const kv2=[["報酬",g.rewards],["ASAでの変更",g.asa]].filter(x=>x[1]);
+  if(kv2.length)h+=`<dl class="kv" style="margin-top:8px">${kv2.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl>`;
+  if(g.src&&g.src.length)h+=`<p class="note" style="margin:8px 0 0">出典：wiki「${g.src.map(esc).join("」「")}」</p>`;
+  if(!inDetail&&CI[id])h+=`<div class="row" style="margin-top:10px"><button class="btn ghost sm" type="button" data-d="${esc(id)}">図鑑で見る</button></div>`;
+  return h;
+}
+function renderBosses(){
+  const all=Object.keys(BG),MJ=MAPS.map(m=>m[1]);
+  const maps=MJ.filter(mp=>all.some(id=>(BG[id].maps||[]).includes(mp)));
+  if(bsMap&&!maps.includes(bsMap))bsMap="";
+  $("#bsF").innerHTML=[["","すべて"],...maps.map(m=>[m,m])].map(([v,t])=>`<button class="f sm" type="button" data-bsm="${esc(v)}" aria-pressed="${bsMap===v}">${esc(t)}</button>`).join("");
+  if(!all.length){$("#bsList").innerHTML='<p class="note">ボスのデータを読み込めませんでした。</p>';return}
+  const home=id=>MJ.find(mp=>(BG[id].maps||[]).includes(mp))||"その他";
+  const groups=bsMap?[bsMap]:[...maps,"その他"];
+  let h="";
+  for(const mp of groups){
+    const L=all.filter(id=>bsMap?(BG[id].maps||[]).includes(mp):home(id)===mp).sort((a,b)=>bossName(a).localeCompare(bossName(b),"ja"));
+    if(!L.length)continue;
+    h+=`<h3 class="bsh">${esc(mp)}</h3>`+L.map(id=>{const g=BG[id];return`<details class="boss"><summary><b>${esc(bossName(id))}</b><span class="bm">${esc((g.maps||[]).join("・"))}</span></summary><div class="bb">${bossHTML(g,id)}</div></details>`}).join("");
+  }
+  $("#bsList").innerHTML=h;
+}
+let dCur=null,dMap=null;
+function cmdRow(code,desc){return`<div class="cmd"><code>${esc(code)}</code><button class="btn ghost sm" type="button" data-c="${esc(code)}">コピー</button>${desc?`<p>${esc(desc)}</p>`:""}</div>`}
+function cmdsFor(c,L){if(!c.cls)return'<p class="note">コマンド用のデータがありません。</p>';const bp=c.bp?`cheat SpawnDino "Blueprint'${c.bp}'" 500 0 0 ${L}`:"";return cmdRow(`cheat GMSummon "${c.cls}" ${L}`,`テイム済みのレベル${L}で出す`)+cmdRow(`cheat summon ${c.cls}`,"野生で目の前に出す（レベルはランダム）")+(bp?cmdRow(bp,`野生のレベル${L}で少し離れた場所に出す`):"")}
+function favBtn(){const on=dCur&&S.favs.includes(dCur.id);const b=$("#dFav");b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",String(!!on));b.setAttribute("aria-label",on?"お気に入りから外す":"お気に入りに追加");b.dataset.fav=dCur?dCur.id:""}
+async function openDino(id){
+  const c=CI[id];if(!c)return;dCur=c;dMap=c.maps[0]||null;
+  const i=recent.indexOf(id);if(i>=0)recent.splice(i,1);recent.unshift(id);recent.length=Math.min(recent.length,8);ls("recent",recent);
+  $("#dName").textContent=nm(c);$("#dSub").textContent=sub(c)+(c.paid?"・"+c.paid:"");favBtn();
+  const b=c.br||{},st=c.st,TL=ls("tlv")||150;
+  const tiles=[["テイム方法",TAME[c.tame]||"情報なし",c.tame==="No"?"":tameFood(c).split("、").slice(0,2).join("、")],["食性",lc(DIET,c.diet)||"—",lc(TEMP,c.temp)],["騎乗",rideable(c)?"できる":/^no$/i.test(c.ride||"")?"できない":"—",c.saddle||""],["生息",c.maps.length?c.maps.length+"マップ":"特殊",TYPEJ[typeOf(c)]+(c.maps.length?"":"・"+(whereOf(c)||"ボス・召喚など"))]];
+  const info=[["出現場所の変更",c.hist],["好物",c.fav],["ASA追加日",asaTime(c)?new Date(asaTime(c)).toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"}):c.asa],["メモ",c.note]].filter(x=>x[1]);
+  const brd=b.inc||b.mat?[[b.gest?"妊娠期間":"孵化時間",hm(b.inc)],["成長時間",hm(b.mat)],["交配の間隔",b.mate&&b.mate[0]?hm(b.mate[0])+"〜"+hm(b.mate[1]):""],["卵",b.gest?"":b.egg],["卵の適温",b.tmin!=null&&b.tmax!=null&&!b.gest?b.tmin+"〜"+b.tmax+"℃":""],["刷り込み",b.mat?"8時間ごと（成長中に約"+Math.max(1,Math.floor(b.mat*0.9/28800))+"回）":""]].filter(x=>x[1]):[];
+  const harv=(c.harv||"").split("、").filter(Boolean),drops=(c.drops||"").split("、").filter(Boolean);
+  const ex=[["剥ぎ取れる素材",drops.join("、")],["集められる素材",harv.slice(0,24).join("、")+(harv.length>24?" ほか":"")],["運べる生物",c.carry],["動きを止める道具",c.immob],["壊せる建材",c.dmg]].filter(x=>x[1]);
+  const jumps=[BG[c.id]&&["dj-boss","ボス攻略"],["dj-tame","テイム"],st&&["dj-st","ステータス"],brd.length&&["dj-br","ブリーディング"],ex.length&&["dj-ex","素材・運搬"],["dj-map","生息地"],["dj-cmd","コマンド"]].filter(Boolean);
+  $("#dJump").innerHTML=jumps.map(j=>`<a href="#${j[0]}" data-jump="${j[0]}">${j[1]}</a>`).join("");
+  let h=`<div class="hero">${tiles.map((t,i)=>`<div class="big${i===0?" hot":""}"><span>${esc(t[0])}</span><b style="font-size:19px">${esc(t[1])}</b>${t[2]?`<em>${esc(t[2])}</em>`:""}</div>`).join("")}</div>`;
+  if(info.length)h+=`<dl class="kv">${info.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl>`;
+  if(BG[c.id])h+=`<div class="sub" id="dj-boss" style="margin-bottom:14px"><h3>ボス攻略</h3>${bossHTML(BG[c.id],c.id,true)}</div>`;
+  h+=`<div class="sub" id="dj-tame"><h3>テイム</h3>${tameHead(c)}${howHTML(c.how)}${c.tm?`<div class="form"><label>レベル<input type="number" id="dLv" min="1" max="500" value="${esc(TL)}"></label><label>テイム倍率<input type="number" id="dMul" min="0.1" step="0.5" value="${esc(ls("tmul")||1)}"></label></div><div class="presets">${presetsHTML("#dLv",LVS)}</div><div id="dTame" style="margin-top:12px"></div>`:c.how||c.tame==="No"?"":`<p class="note" style="margin:0">この生物のテイム計算データはまだありません。</p>`}</div>`;
+  if(st)h+=`<div id="dj-st"><h3>基礎ステータス（Lv1）と野生1ポイントの上昇</h3>${st.map((s,i)=>`<div class="statbar"><span>${ST[i]}</span><span>${esc(i>=5?"100%":Math.round(s[0]).toLocaleString())}</span><span>+${esc(Math.round(s[1]*1000)/10)}%</span></div>`).join("")}</div>`;
+  if(brd.length)h+=`<div id="dj-br"><h3>ブリーディング（公式倍率）</h3><dl class="kv">${brd.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></div>`;
+  if(ex.length)h+=`<div id="dj-ex"><h3>素材・運搬・対策</h3><dl class="kv">${ex.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></div>`;
+  h+=`<div id="dj-map"><h3>生息地</h3>${c.maps.length?`<div class="tabs" id="dTabs">${c.maps.map(m=>`<button class="f sm" type="button" data-dm="${m}" aria-pressed="${m===dMap}">${esc(MAPN[m])}${c.vm&&c.vm[m]?"（亜種）":""}</button>`).join("")}</div><div class="two" style="margin-top:10px"><div class="mapbox"><canvas id="dCanvas"></canvas><div class="seg mvsw" role="group" aria-label="地図の表示"><button type="button" data-mv="img">画像</button><button type="button" data-mv="plain">図だけ</button></div></div><div id="dSpawn"></div></div>`:`<p class="note">通常の野生スポーンはありません（ボス・召喚・卵・進化・イベントなど）。${whereOf(c)?"登場：<b>"+esc(whereOf(c))+"</b>":""}</p>`}</div>`;
+  h+=`<div id="dj-cmd"><h3>コマンド（レベル${esc(TL)}）</h3>${cmdsFor(c,TL)}</div>`;
+  h+=`<div class="row"><a class="btn ghost" href="https://ark.wiki.gg/wiki/${encodeURIComponent(c.id.replace(/ /g,"_"))}" target="_blank" rel="noopener">wiki で詳しく見る</a></div>`;
+  $("#dBody").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal();$("#dlg").scrollTop=0;
+  if(c.tm)renderDTame();
+  if(dMap)drawDinoMap();
+  renderDinos();
+}
+function renderDTame(){const L=+$("#dLv").value||150,m=+$("#dMul").value||1;ls("tlv",L);ls("tmul",m);$("#dTame").innerHTML=tameHTML(dCur,L,m);syncPresets()}
+async function drawDinoMap(){
+  const c=dCur,m=await loadMap(dMap),s=m.spawn[c.id];
+  document.querySelectorAll("[data-dm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dm===dMap)));
+  const cv=$("#dCanvas");if(!cv)return;
+  dDraw={id:dMap,fr:frOf(m),land:landOf(m),rects:s?s.r:[],caves:m.caves};drawMap(cv,{...dDraw,img:mapImg(dMap)});
+  $("#dSpawn").innerHTML=s?`${s.vo?`<p class="how" style="margin:0 0 10px">このマップで出るのは亜種（${esc((s.vj||s.v).join("・"))}）だけです。</p>`:""}<dl class="kv"><dt>エリア数</dt><dd>${s.n}か所</dd>${s.b.length?`<dt>環境</dt><dd>${esc(s.b.join("、"))}</dd>`:""}<dt>多い場所</dt><dd>${s.h.map(p=>esc(p[0]+", "+p[1])+" 付近").join("<br>")}</dd>${s.v.length?`<dt>亜種</dt><dd>${esc((s.vj||s.v).join("、"))}</dd>`:""}</dl><p class="note" style="margin-top:8px">オレンジ＝出現エリア、◉＝洞窟の入口。地図は緯度（縦）・経度（横）。</p><button class="btn ghost sm" type="button" data-gocr="${esc(dMap)}">マップで大きく見る</button>`:'<p class="note">データなし</p>';
+}
+
+/* ---------- maps tab ---------- */
+let mCave="",mLayers=new Set(ls("mlayers")||["metal","crystal","obsidian"]),mShowMarks=true,mMark=null,mFr=FR0,mFrId=null,mGo=null,mView=v0(FR0),mDraw=null,mPickD=null,dDraw=null;
+function spotRows(arr,k,mapId,cave){const mx=arr[0]?.[2]||1;return`<ol class="spots">${arr.slice(0,8).map(t=>`<li><button type="button" data-go="${mapId}|${t[0]}|${t[1]}|${k}"><span class="co">${t[0]}, ${t[1]}</span><i style="width:${Math.max(6,Math.round(t[2]/mx*100))}%${cave?";background:var(--cave)":""}"></i><em>${cave?"▲洞窟":""}</em></button></li>`).join("")}</ol>`}
+function spotList(k,d,mapId,cf=""){
+  const n2=esc(RJ[k]||k),dot=`<span class="dot" style="background:${RC[k]||"#999"}"></span> `,share=d.nc?`<p class="note" style="margin:-4px 0 6px">洞窟の中にあるのは約${Math.max(1,Math.round(d.nc/d.n*100))}%</p>`:"";
+  let h="";
+  if(cf!=="in"&&d.t.length)h+=`<h3>${dot}${n2}が多い場所${d.tc?"（地上）":""}</h3>${share}${spotRows(d.t,k,mapId,false)}`;
+  if(cf!=="out"&&d.tc)h+=`<h3>${dot}${n2}が多い場所（洞窟の中）</h3>${cf==="in"||!d.t.length?share:""}${spotRows(d.tc,k,mapId,true)}`;
+  return h||`<h3>${dot}${n2}</h3><p class="note">${cf==="in"?"洞窟の中にはありません。":"地上にはありません（洞窟の中だけ）。"}</p>`;
+}
+function drawMain(){const cv=$("#mCanvas");if(mDraw)drawMap(cv,{...mDraw,view:mView,mark:mMark,fr:mFr,img:mapImg(mDraw.id)});cv.classList.toggle("zoomed",mView.z>1);$("#mImgWait").hidden=!(mDraw&&imgLoading(mDraw.id))}
+function setView(z,cx,cy){z=clamp(z,1,8);const hx=(mFr[3]-mFr[2])/2/z,hy=(mFr[1]-mFr[0])/2/z;mView={z,cx:clamp(cx,mFr[2]+hx,mFr[3]-hx),cy:clamp(cy,mFr[0]+hy,mFr[1]-hy)}}
+function drawR(){if(rDraw)drawMap($("#rCanvas"),{...rDraw,img:mapImg(rDraw.id)})}
+function syncMv(){document.querySelectorAll("[data-mv]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.mv==="img")===imgOn)))}
+function redrawMaps(){syncMv();if($("#maps").classList.contains("on"))drawMain();if($("#res").classList.contains("on"))drawR();const dc=$("#dCanvas");if(dDraw&&dc&&dc.isConnected)drawMap(dc,{...dDraw,img:mapImg(dDraw.id)})}
+async function renderMap(){
+  const id=$("#mMap").value||"isl",m=await loadMap(id);
+  $("#mTitle").textContent=MAPN[id]+(PAIDMAP[id]?"（有料マップ）":"");
+  const keys=Object.keys(m.res).sort((a,b)=>m.res[b].n-m.res[a].n);
+  const grp=RGRP.map(([t,ks])=>[t,ks.filter(k=>m.res[k])]).filter(x=>x[1].length);
+  const other=keys.filter(k=>!RGRP.some(g=>g[1].includes(k)));if(other.length)grp.push(["その他",other]);
+  if(mFrId!==id){mFrId=id;mFr=frOf(m);mView=v0(mFr)}
+  if(mGo){setView(3,mGo[0],mGo[1]);mGo=null}else setView(mView.z,mView.cx,mView.cy);
+  const cf=caveSplit(m)?mCave:"";
+  $("#mLegend").innerHTML=(caveSplit(m)&&keys.length?`<div class="lg"><span class="lgh">洞窟の中か外か</span><div class="seg" role="group" aria-label="洞窟の中か外か">${[["","すべて"],["out","● 地上だけ"],["in","▲ 洞窟の中だけ"]].map(([v,t])=>`<button type="button" data-mc="${v}" aria-pressed="${cf===v}">${t}</button>`).join("")}</div></div>`:"")+(keys.length?grp.map(([t,ks])=>`<div class="lg"><span class="lgh">${esc(t)}</span><div class="row">${ks.map(k=>`<button class="f sm" type="button" data-ml="${k}" aria-pressed="${mLayers.has(k)}"><span class="dot" style="background:${RC[k]||"#999"}"></span>${esc(RJ[k]||k)}</button>`).join("")}</div></div>`).join("")+`<div class="lg"><div class="row"><button class="f sm" type="button" data-ml="__img" aria-pressed="${imgOn}">地図の画像</button><button class="f sm" type="button" data-ml="__marks" aria-pressed="${mShowMarks}">洞窟の入口・オベリスク・見張り塔</button><button class="link" type="button" data-ml="__none">素材を全部消す</button></div></div>`:'<p class="note">このマップの素材位置データはまだありません（生物の生息地は重ねられます）。</p>');
+  const layers=keys.filter(k=>mLayers.has(k)).map(k=>layerOf(k,m));
+  const dn=mPickD?mPickD.get():"",s=dn?m.spawn[dn]:null;
+  mDraw={id,cf,land:landOf(m),rects:s?s.r:null,layers,caves:mShowMarks?m.caves:null,marks:mShowMarks?m.marks:null};
+  drawMain();
+  $("#mNote").textContent=srcNote(m)+(dn&&!s?" この生物はこのマップには出現しません。":dn&&s&&s.vo?" このマップで出るのは亜種（"+(s.vj||s.v).join("・")+"）だけです。":"");
+  let h="";
+  if(mMark)h+=hereHTML(m,id);
+  if(dn&&s)h+=`<h3>${esc(nm(CI[dn]))}の多い場所</h3><ol class="spots">${s.h.map(p=>`<li><button type="button" data-go="${id}|${p[0]}|${p[1]}|"><span class="co">${esc(p[0]+", "+p[1])}</span><em>${esc(s.b.join("、"))}</em><em></em></button></li>`).join("")}</ol>`;
+  h+=keys.filter(k=>mLayers.has(k)).map(k=>spotList(k,m.res[k],id,cf)).join("");
+  if(m.caves&&m.caves.length)h+=`<h3>洞窟</h3><ol class="spots">${m.caves.map(c=>`<li><button type="button" data-go="${id}|${c.la}|${c.lo}|"><span class="co">${esc(c.la)}, ${esc(c.lo)}</span><em style="font-size:13px;color:inherit">${esc(c.n)}</em><em></em></button></li>`).join("")}</ol>`;
+  $("#mSide").innerHTML=h||'<p class="note">地図の下の素材ボタンを押すと、多い場所の一覧が出ます。</p>';
+}
+function hereHTML(m,id){
+  const [la,lo]=mMark,near=[];
+  for(const k in m.res){let best=1e9,cv=0;for(const p of m.res[k].p){const d=Math.hypot(p[0]-la,p[1]-lo);if(d<best){best=d;cv=p[2]||0}}if(best<4)near.push([k,best,cv])}
+  near.sort((a,b)=>a[1]-b[1]);
+  const sp=Object.entries(m.spawn).filter(([cid,s])=>s.r.some(q=>la>=q[0]-0.5&&la<=q[2]+0.5&&lo>=q[1]-0.5&&lo<=q[3]+0.5)).map(([cid])=>cid).filter(cid=>CI[cid]).slice(0,14);
+  let lm=null,lb=3;for(const x of m.marks||[]){const d=Math.hypot(x[0]-la,x[1]-lo);if(d<lb){lb=d;lm=x}}
+  const lmName=lm?(lm[2]==="obelisk"?((OBC[String(lm[3]).split(" ")[0]]||["",""])[0]+"のオベリスク"):"見張り塔（"+lm[3]+"）")+"："+lm[0]+", "+lm[1]:"";
+  return`<div class="here"><h3>緯度 ${la}, 経度 ${lo}</h3>${lmName?`<p style="margin:0 0 6px">${esc(lmName)}</p>`:""}<p style="margin:0 0 6px;font-size:14px"><b>近くの素材：</b>${near.length?near.slice(0,6).map(x=>esc(RJ[x[0]]||x[0])+(x[2]?"（洞窟の中）":"")).join("、"):"なし"}</p>${sp.length?`<p style="margin:0 0 4px;font-size:14px"><b>この辺りに出る生物</b></p><div class="row">${sp.map(cid=>`<button class="f sm" type="button" data-d="${esc(cid)}">${esc(nm(CI[cid]))}</button>`).join("")}</div>`:""}</div>`;
+}
+function pickAt(e){
+  const cv=$("#mCanvas"),r=cv.getBoundingClientRect(),q=viewXY(cv,mView,mFr),{pad,S2}=q;
+  const px=e.clientX-r.left,py=e.clientY-r.top;if(px<pad||py<pad||px>pad+S2||py>pad+S2)return;
+  const lo=q.LO(px),la=q.LA(py);
+  mMark=[Math.round(la*10)/10,Math.round(lo*10)/10];
+  loadMap($("#mMap").value||"isl").then(m=>{
+    const near=[];for(const kk in m.res){let best=1e9;for(const p of m.res[kk].p){const d=Math.hypot(p[0]-mMark[0],p[1]-mMark[1]);if(d<best)best=d}if(best<4)near.push([RJ[kk]||kk,best])}
+    near.sort((a,b)=>a[1]-b[1]);
+    $("#mPick").innerHTML=`<b>緯度 ${mMark[0]}, 経度 ${mMark[1]}</b>${near.length?"　近く："+esc(near.slice(0,4).map(x=>x[0]).join("、")):""}`;
+    renderMap();
+  });
+}
+function zoomAt(f,px,py){const cv=$("#mCanvas"),q=viewXY(cv,mView,mFr),{pad,S2}=q;if(px==null){px=pad+S2/2;py=pad+S2/2}const lo=q.LO(px),la=q.LA(py),z=clamp(mView.z*f,1,8),sx=(mFr[3]-mFr[2])/z,sy=(mFr[1]-mFr[0])/z;setView(z,lo-(px-pad)/S2*sx+sx/2,la-(py-pad)/S2*sy+sy/2);drawMain()}
+{
+  const cv=$("#mCanvas"),P=new Map();let drag=null,pinch=null;
+  cv.addEventListener("pointerdown",e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const[a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:mView.z};drag=null}else{drag={x:e.clientX,y:e.clientY,cx:mView.cx,cy:mView.cy,moved:false}}if(mView.z>1||P.size===2)cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&P.size===2){const[a,b]=[...P.values()],r=cv.getBoundingClientRect();const d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt(pinch.z*d/pinch.d/mView.z,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);return}
+    if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;
+    if(drag.moved&&mView.z>1){const {S2}=geo(cv);setView(mView.z,drag.cx-dx/S2*(mFr[3]-mFr[2])/mView.z,drag.cy-dy/S2*(mFr[1]-mFr[0])/mView.z);drawMain()}});
+  const end=e=>{const wasTap=drag&&!drag.moved&&!pinch&&e.type==="pointerup";P.delete(e.pointerId);if(P.size<2)pinch=null;if(wasTap)pickAt(e);drag=null};
+  cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+  cv.addEventListener("wheel",e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.deltaY<0?1.25:0.8,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+}
+
+/* ---------- resources tab ---------- */
+let rSel="metal",rDraw=null;
+async function renderRes(){
+  const id=$("#rMap").value||"isl",m=await loadMap(id);
+  const items=RESLIST().filter(i=>i.g||i.keys.some(k=>m.res[k]));
+  let it=items.find(i=>i.k===rSel)||items[0];rSel=it.k;
+  $("#rChips").innerHTML=items.map(i=>{const has=i.keys.some(k=>m.res[k]);return`<button class="f sm${has||!i.keys.some(k=>RIDX[k])?"":" dim"}" type="button" data-rs="${esc(i.k)}" aria-pressed="${i.k===rSel}"><span class="dot" style="background:${RC[i.keys[0]]||"#b9ad92"}"></span>${esc(i.name)}</button>`}).join("");
+  const g=it.g,ks=it.keys.filter(k=>m.res[k]),known=it.keys.some(k=>RIDX[k]);
+  let h=`<h2>${esc(it.name)}</h2>`;
+  if(g)h+=`<dl class="kv">${g[2]?`<dt>おすすめ生物</dt><dd>${esc(g[2])}</dd>`:""}<dt>道具</dt><dd>${esc(g[3])}</dd>${g[4]?`<dt>ポイント</dt><dd>${esc(g[4])}</dd>`:""}</dl>`;
+  if(ks.length)h+=ks.map(k=>spotList(k,m.res[k],id)).join("");
+  else h+=`<p class="note" style="margin-top:12px">${known?esc(MAPN[id])+"では見つかっていません。":"位置データのない素材です（ほぼどこでも取れます）。"}</p>`;
+  const where=[...new Set(it.keys.flatMap(k=>RIDX[k]||[]))];
+  if(where.length)h+=`<h3>取れるマップ</h3><div class="row">${MAPS.filter(x=>where.includes(x[0])).map(x=>`<button class="f sm" type="button" data-rm="${x[0]}" aria-pressed="${x[0]===id}">${esc(x[1])}</button>`).join("")}</div>`;
+  if(ks.length)h+=`<div class="row" style="margin-top:14px"><button class="btn" type="button" data-go="${id}||||${ks.join(",")}">マップで大きく見る</button></div>`;
+  $("#rInfo").innerHTML=h;
+  rDraw={id,fr:frOf(m),land:landOf(m),layers:ks.map(k=>layerOf(k,m)),marks:(m.marks||[]).filter(x=>x[2]==="obelisk")};
+  drawR();
+  $("#rNote").textContent=ks.length?srcNote(m):"";
+}
+function goMap(id,la,lo,keys){
+  $("#mMap").value=id;
+  if(keys&&keys.length){mLayers=new Set(keys);ls("mlayers",[...mLayers])}
+  if(la!==""&&la!=null){mMark=[+la,+lo];mGo=[+lo,+la]}else{mMark=null;mGo=null;mFrId=null}
+  if(location.hash!=="#maps")location.hash="maps";else renderMap();
+  if(mMark)$("#mPick").innerHTML=`<b>緯度 ${mMark[0]}, 経度 ${mMark[1]}</b>`;
+  setTimeout(()=>{const box=$("#maps .mapbox");if(box&&box.getBoundingClientRect().top<0)box.scrollIntoView({block:"start"})},60);
+}
+
+/* ---------- breeding ---------- */
+let bSort=null,bTarget=new Set([0,1,4,5]),edit=null,tPickC=null;
+const spName=id=>CI[id]?nm(CI[id]):id;
+function spFromInput(v){v=v.trim();const n=nz(v);const c=C.find(c=>nm(c)===v||c.id.toLowerCase()===v.toLowerCase())||C.find(c=>nz(nm(c))===n||nz(c.id)===n);return c?c.id:v}
+function renderBreed(){
+  const sps=[...new Set(S.dinos.map(d=>d.sp))];
+  const cur=$("#bSp").value;opts($("#bSp"),"すべての種類（"+S.dinos.length+"）",sps.map(s=>[s,spName(s)+"（"+S.dinos.filter(d=>d.sp===s).length+"）"]));
+  if(sps.includes(cur))$("#bSp").value=cur;
+  const sp=$("#bSp").value;let list=S.dinos.filter(d=>!sp||d.sp===sp);
+  $("#bTitle").textContent=sp?spName(sp)+"の個体":"登録した個体";
+  const best={};for(const d of list){(best[d.sp]??=Array(7).fill(-1));d.s.forEach((v,i)=>{if(v!=null&&v>best[d.sp][i])best[d.sp][i]=v})}
+  if(bSort!=null)list=[...list].sort((a,b)=>(b.s[bSort]??-1)-(a.s[bSort]??-1));
+  $("#bTable").innerHTML=list.length?`<table><thead><tr><th>名前</th>${sp?"":"<th>種類</th>"}<th>性別</th><th class="num">Lv</th>${ST.map((s,i)=>`<th class="num sort" data-sort="${i}">${s}${bSort===i?" ▼":""}</th>`).join("")}<th class="num">変異</th><th>父 / 母</th></tr></thead><tbody>${list.map(d=>`<tr class="click" data-e="${esc(d.id)}"><td>${esc(d.name)}</td>${sp?"":`<td>${esc(spName(d.sp))}</td>`}<td>${esc(d.sex)}</td><td class="num">${esc(d.lv??"")}</td>${d.s.map((v,i)=>`<td class="num ${v!=null&&v===best[d.sp][i]&&v>0?"best":""}">${v==null?"":esc(v.toLocaleString())}</td>`).join("")}<td class="num">${esc((d.mm||0)+"/"+(d.mp||0))}</td><td>${esc([d.fa,d.mo].filter(Boolean).join(" / "))}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">まだ登録がありません。「＋ 個体を登録」から追加してください。</div>';
+  $("#bTargets").innerHTML='<span class="note" style="margin:0;align-self:center">重視するステータス：</span>'+ST.map((s,i)=>`<button class="f sm" type="button" data-bt="${i}" aria-pressed="${bTarget.has(i)}">${s}</button>`).join("");
+  renderPair(sp);
+  $("#nameList").innerHTML=S.dinos.map(d=>`<option value="${esc(d.name)}">`).join("");
+  renderTimers();
+}
+function renderPair(sp){
+  const el=$("#bPair");
+  if(!sp){el.innerHTML='<p class="note">上で種類を1つ選ぶと、最強の子どもを作れるオスとメスの組み合わせを提案します。</p>';return}
+  const L=S.dinos.filter(d=>d.sp===sp),M=L.filter(d=>d.sex==="♂"),F=L.filter(d=>d.sex==="♀");
+  if(!M.length||!F.length){el.innerHTML='<p class="note">オスとメスがそれぞれ1匹以上必要です。</p>';return}
+  const T=[...bTarget],best=Array(7).fill(0);L.forEach(d=>d.s.forEach((v,i)=>{if(v>best[i])best[i]=v}));
+  let top=null;
+  for(const m of M)for(const f of F){let sc=0,p=1;for(const i of T){const a=m.s[i]||0,b=f.s[i]||0,hi=Math.max(a,b);sc+=best[i]?hi/best[i]:0;if(a!==b)p*=.55}if(!top||sc>top.sc)top={m,f,sc,p}}
+  const kid=ST.map((s,i)=>Math.max(top.m.s[i]||0,top.f.s[i]||0));
+  el.innerHTML=`<p style="margin:0 0 8px"><b>${esc(top.m.name)}</b> ♂ × <b>${esc(top.f.name)}</b> ♀</p>${T.map(i=>`<div class="statbar"><span>${ST[i]}</span><i style="width:${best[i]?Math.round(kid[i]/best[i]*100):0}%;${kid[i]===best[i]?"background:var(--hot)":""}"></i><span>${esc(kid[i].toLocaleString())}</span></div>`).join("")}<p class="note" style="margin-top:8px">重視したステータスが全部高い方で生まれる確率は約 ${Math.round(top.p*1000)/10}%（各ステータス約55%で高い方を継承）。突然変異は1回の交配で約7%、片方の変異カウンターが20以上だとその親からは起きにくくなります。オレンジは登録中の最高値。</p>`;
+}
+function openEdit(d){
+  edit=d||null;$("#eTitle").textContent=d?"個体を編集":"個体を登録";$("#eDel").style.display=d?"":"none";
+  const sp=$("#bSp").value;
+  $("#eSp").value=d?spName(d.sp):(sp?spName(sp):"");$("#eName").value=d?.name||"";$("#eSex").value=d?.sex||"♂";$("#eLv").value=d?.lv??"";
+  $("#eStats").innerHTML=ST.map((s,i)=>`<label>${s}<input type="number" step="any" id="es${i}" value="${d&&d.s[i]!=null?esc(d.s[i]):""}"></label>`).join("");
+  $("#eMm").value=d?.mm||0;$("#eMp").value=d?.mp||0;$("#eFa").value=d?.fa||"";$("#eMo").value=d?.mo||"";$("#eNote").value=d?.note||"";
+  $("#edlg").showModal();
+}
+$("#eForm").addEventListener("submit",e=>{
+  e.preventDefault();const num=v=>v===""?null:+v;
+  const rec={id:edit?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),sp:spFromInput($("#eSp").value),name:$("#eName").value.trim(),sex:$("#eSex").value,lv:num($("#eLv").value),s:ST.map((s,i)=>num($("#es"+i).value)),mm:+$("#eMm").value||0,mp:+$("#eMp").value||0,fa:$("#eFa").value.trim(),mo:$("#eMo").value.trim(),note:$("#eNote").value.trim()};
+  if(edit)S.dinos=S.dinos.map(d=>d.id===edit.id?rec:d);else S.dinos=[...S.dinos,rec];
+  save("dinos");$("#edlg").close();renderBreed();$("#bSp").value=rec.sp;renderBreed();
+});
+$("#eDel").addEventListener("click",()=>{if(!edit)return;if($("#eDel").dataset.sure!=="1"){$("#eDel").dataset.sure="1";$("#eDel").textContent="もう一度押すと削除";return}S.dinos=S.dinos.filter(d=>d.id!==edit.id);save("dinos");$("#edlg").close();renderBreed()});
+$("#edlg").addEventListener("close",()=>{$("#eDel").dataset.sure="";$("#eDel").textContent="削除"});
+const KIND={inc:"孵化/出産",mat:"成長完了",imp:"次の刷り込み"};
+function renderTimers(){
+  const now=Date.now();
+  $("#tList").innerHTML=S.timers.length?S.timers.map((t,i)=>{const left=t.end-now,p=t.start?clamp((now-t.start)/(t.end-t.start)*100,0,100):null;return`<div class="timer"><div class="tt"><div><b>${esc(spName(t.sp))}・${KIND[t.kind]||""}</b><br><span>${left>0?"あと "+hm(left/1000)+"（"+new Date(t.end).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+"）":"完了しました"}${t.kind==="mat"&&left>0?"・刷り込みは約"+hm(28800/t.mul)+"ごと":""}</span></div><button class="btn ghost sm" type="button" data-tdel="${i}">消す</button></div>${p!=null?`<div class="pbar"><i style="width:${p}%"></i></div>`:""}</div>`}).join(""):'<p class="note">タイマーはまだありません。</p>';
+}
+$("#tStart").addEventListener("click",()=>{
+  const sp=tPickC.get(),c=CI[sp],k=$("#tKind").value,mul=+$("#tMul").value||1;const sec=k==="imp"?28800:c?.br?.[k];
+  if(!sp){$("#tList").insertAdjacentHTML("afterbegin",'<p class="note">種類を選んでください。</p>');return}
+  if(!sec){$("#tList").insertAdjacentHTML("afterbegin",'<p class="note">この生物の時間データがありません。</p>');return}
+  const now=Date.now();S.timers=[...S.timers,{sp,kind:k,mul,start:now,end:now+sec/mul*1000}];save("timers");renderTimers();
+});
+$("#bExp").addEventListener("click",()=>{const t=JSON.stringify({dinos:S.dinos,timers:S.timers});$("#bIO").value=t;navigator.clipboard.writeText(t).then(()=>$("#bIOmsg").textContent="コピーしました").catch(()=>$("#bIOmsg").textContent="下の欄の文字を手でコピーしてください")});
+$("#bImp").addEventListener("click",()=>{try{const j=JSON.parse($("#bIO").value);if(!Array.isArray(j.dinos))throw 0;const ids=new Set(S.dinos.map(d=>d.id));S.dinos=[...S.dinos,...j.dinos.filter(d=>d&&d.id&&!ids.has(d.id))];save("dinos");renderBreed();$("#bIOmsg").textContent=j.dinos.length+"件を読み込みました（同じ個体は重複しません）"}catch(e){$("#bIOmsg").textContent="読み込めませんでした。コピーした文字をそのまま貼り付けてください"}});
+
+/* ---------- taming tab, commands, small tabs ---------- */
+let tcPickC=null,cgPickC=null;
+function renderTC(){const c=CI[tcPickC?tcPickC.get():""];if(!c){$("#tcOut").innerHTML='<p class="note">生物を選んでください。</p>';return}const L=+$("#tcLv").value||150,m=+$("#tcMul").value||1;ls("tlv",L);ls("tmul",m);ls("tcsp",c.id);$("#tcOut").innerHTML=`<p style="margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><b style="font-size:18px">${esc(nm(c))}</b><button class="link" type="button" data-d="${esc(c.id)}">図鑑で見る →</button></p>`+tameHead(c)+howHTML(c.how)+tameHTML(c,L,m);syncPresets()}
+function renderCG(){const c=CI[cgPickC?cgPickC.get():""];$("#cgOut").innerHTML=c?cmdsFor(c,+$("#cgLv").value||150)+'<p class="note" style="margin-top:8px">GMSummon はテイム済みで出ます。野生で出したものは「cheat DoTame」でもテイムできます。</p>':'<p class="note">生物を選んでください。</p>'}
+function renderSteps(){const d=new Set(S.steps);$("#steps").innerHTML=STEPS.map((s,i)=>`<li class="${d.has(i)?"done":""}"><input type="checkbox" id="st${i}" data-st="${i}"${d.has(i)?" checked":""}><label for="st${i}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></label></li>`).join("");$("#pbar").style.width=d.size/STEPS.length*100+"%";$("#ptext").textContent=d.size+" / "+STEPS.length+" 完了"}
+function renderFavs(){const f=C.filter(c=>S.favs.includes(c.id));$("#favs").innerHTML=f.length?`<div class="row">${f.map(c=>`<button class="f" type="button" data-d="${esc(c.id)}">${esc(nm(c))}</button>`).join("")}</div>`:'<p class="note">図鑑の詳細で☆を押すとここに出ます。</p>'}
+$("#cmdcols").innerHTML=CMDS.map(g=>`<div class="panel"><h2>${esc(g[0])}</h2>${g[1].map(c=>cmdRow(c[0],c[1])).join("")}</div>`).join("");
+function exportData(){const d=new Date(),day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const b=new Blob([JSON.stringify({app:"ark-note",v:1,at:d.toISOString(),data:S},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ark-note-"+day+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+async function importData(f){try{const j=JSON.parse(await f.text());const d=j&&j.app==="ark-note"&&j.data;if(!d)throw 0;const n=(d.dinos||[]).length;if(!confirm("この記録を読み込みますか？（登録個体 "+n+" 体など。今このブラウザにある記録は置き換わります）"))return;for(const k of Object.keys(S)){if(k in d&&typeof d[k]===typeof S[k]){S[k]=d[k];save(k)}}renderAll();alert("読み込みました。")}catch(e){alert("このファイルは読み込めませんでした。「記録を書き出す」で作ったファイルを選んでください。")}}
+function renderAll(){renderDinos();renderBreed();renderSteps();renderFavs();$("#memo").value=S.memo||""}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,tr,a");if(!t)return;const ds=t.dataset;
+  if(ds.close!==undefined)t.closest("dialog").close();
+  else if(ds.closego!==undefined){$("#more").close()}
+  else if(ds.d){openDino(ds.d)}
+  else if(ds.res){rSel=ds.res;$("#q").value="";renderDinos();location.hash="res"}
+  else if(ds.jump){e.preventDefault();$("#"+ds.jump)?.scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(ds.dm){dMap=ds.dm;drawDinoMap()}
+  else if(ds.gocr){const id=dCur.id;$("#dlg").close();if(mPickD)mPickD.set(id);goMap(ds.gocr,"","",null)}
+  else if(ds.fav!==undefined&&ds.fav){const i=S.favs.indexOf(ds.fav);S.favs=i<0?[...S.favs,ds.fav]:S.favs.filter(x=>x!==ds.fav);save("favs");favBtn();renderDinos();renderFavs()}
+  else if(ds.bsm!==undefined){bsMap=ds.bsm;renderBosses()}
+  else if(ds.mc!==undefined){mCave=ds.mc;renderMap()}
+  else if(ds.mv){const on=ds.mv==="img";if(on!==imgOn){imgOn=on;ls("mimg",imgOn);if($("#maps").classList.contains("on"))renderMap();redrawMaps()}else syncMv()}
+  else if(ds.ml){if(ds.ml==="__img"){imgOn=!imgOn;ls("mimg",imgOn);renderMap();redrawMaps();return}if(ds.ml==="__marks")mShowMarks=!mShowMarks;else if(ds.ml==="__none")mLayers.clear();else mLayers.has(ds.ml)?mLayers.delete(ds.ml):mLayers.add(ds.ml);ls("mlayers",[...mLayers]);renderMap()}
+  else if(ds.z){if(ds.z==="fit"){mView=v0(mFr);drawMain()}else zoomAt(ds.z==="in"?1.6:1/1.6)}
+  else if(ds.go){const[id,la,lo,k,many]=ds.go.split("|");goMap(id,la,lo,many?many.split(","):k?[...mLayers,k]:null)}
+  else if(ds.rs){rSel=ds.rs;renderRes()}
+  else if(ds.rm){$("#rMap").value=ds.rm;renderRes()}
+  else if(ds.ty!==undefined){fy=ds.ty;document.querySelectorAll("[data-ty]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ty===fy)));renderDinos()}
+  else if(ds.tog){if(ds.tog==="ride")fRide=!fRide;else fFav=!fFav;t.setAttribute("aria-pressed",String(ds.tog==="ride"?fRide:fFav));renderDinos()}
+  else if(ds.set){const[s,v]=ds.set.split(":");const el=$(s);if(el){el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}}
+  else if(ds.e){openEdit(S.dinos.find(d=>d.id===ds.e))}
+  else if(ds.bt){const i=+ds.bt;bTarget.has(i)?bTarget.delete(i):bTarget.add(i);renderBreed()}
+  else if(ds.tdel){S.timers=S.timers.filter((x,i)=>i!==+ds.tdel);save("timers");renderTimers()}
+  else if(ds.c){navigator.clipboard.writeText(ds.c).then(()=>{t.textContent="コピー済み";setTimeout(()=>t.textContent="コピー",1400)}).catch(()=>t.textContent="コピー不可")}
+});
+document.addEventListener("click",e=>{const th=e.target.closest("th[data-sort]");if(th){const i=+th.dataset.sort;bSort=bSort===i?null:i;renderBreed()}});
+document.addEventListener("change",e=>{if(e.target.dataset.st!==undefined){const i=+e.target.dataset.st;S.steps=e.target.checked?[...S.steps,i]:S.steps.filter(x=>x!==i);save("steps");renderSteps()}});
+document.addEventListener("input",e=>{if(e.target.id==="dLv"||e.target.id==="dMul")renderDTame()});
+["#fMap","#fTame","#fDiet","#fSort","#fPaid"].forEach(s=>$(s).addEventListener("change",renderDinos));
+$("#fBtn").addEventListener("click",()=>{const p=$("#fPanel");p.hidden=!p.hidden;$("#fBtn").setAttribute("aria-expanded",String(!p.hidden))});
+$("#fClr").addEventListener("click",()=>{["#fMap","#fTame","#fDiet","#fSort"].forEach(s=>$(s).value="");$("#fPaid").checked=true;fy="";fRide=false;fFav=false;$("#q").value="";document.querySelectorAll("[data-ty]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ty==="")));document.querySelectorAll("[data-tog]").forEach(b=>b.setAttribute("aria-pressed","false"));renderDinos()});
+$("#q").addEventListener("input",()=>{if(location.hash&&location.hash!=="#dinos")location.hash="dinos";renderDinos()});
+$("#mMap").addEventListener("change",()=>{mMark=null;mFrId=null;mGo=null;$("#mPick").innerHTML='<span class="note">地図を押すとその地点の座標と、近くの素材・生物が出ます。</span>';renderMap()});
+$("#rMap").addEventListener("change",renderRes);
+["#tcLv","#tcMul"].forEach(s=>$(s).addEventListener("input",renderTC));
+$("#cgLv").addEventListener("input",renderCG);
+$("#bSp").addEventListener("change",renderBreed);$("#bAdd").addEventListener("click",()=>openEdit(null));
+$("#bFExp").addEventListener("click",exportData);$("#bFImp").addEventListener("change",e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=""});
+$("#sReset").addEventListener("click",()=>{S.steps=[];save("steps");renderSteps()});
+$("#moreBtn").addEventListener("click",()=>$("#more").showModal());
+["#dlg","#more"].map(s=>$(s)).forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+let mt;$("#memo").addEventListener("input",()=>{clearTimeout(mt);mt=setTimeout(()=>{S.memo=$("#memo").value;save("memo");$("#saved").textContent="保存しました"},500)});
+const ids=["dinos","taming","maps","res","bosses","breed","start","commands","notes"];
+function route(){
+  const h=location.hash.slice(1),id=ids.includes(h)?h:"dinos";
+  ids.forEach(i=>$("#"+i).classList.toggle("on",i===id));
+  document.querySelectorAll("#nav a,#bnav a").forEach(a=>a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  ["bosses","start","commands","notes"].includes(id)?$("#moreBtn").setAttribute("aria-current","page"):$("#moreBtn").removeAttribute("aria-current");
+  if(!C.length)return;
+  if(id==="maps")renderMap();if(id==="res")renderRes();if(id==="taming")renderTC();if(id==="commands")renderCG();if(id==="bosses")renderBosses();
+}
+addEventListener("hashchange",()=>{route();if(location.hash!=="#maps"||!mMark)scrollTo(0,0)});
+document.querySelectorAll("#bnav a").forEach(a=>a.addEventListener("click",()=>{if(a.getAttribute("href")===location.hash||(!location.hash&&a.getAttribute("href")==="#dinos")){scrollTo({top:0,behavior:"smooth"});if(a.getAttribute("href")==="#dinos")setTimeout(()=>$("#q").focus(),250)}}));
+const ro=new ResizeObserver(()=>{if($("#maps").classList.contains("on"))drawMain();if($("#res").classList.contains("on"))drawR()});ro.observe($("#mCanvas"));ro.observe($("#rCanvas"));
+setInterval(renderTimers,30000);
+
+/* ---------- boot ---------- */
+route();renderSteps();
+Promise.all([fetch("data/creatures.json").then(r=>r.json()),fetch("data/res-index.json").then(r=>r.json()).catch(()=>({})),fetch("data/bosses.json").then(r=>r.json()).catch(()=>({}))]).then(([d,ri,bo])=>{
+  RIDX=ri;BG=bo||{};
+  C=d.sort((a,b)=>nm(a).localeCompare(nm(b),"ja"));C.forEach(c=>c._s=nz(c.ja+" "+c.id+" "+(c.al||"")));CI=Object.fromEntries(C.map(c=>[c.id,c]));
+  const mo=MAPS.map(m=>[m[0],m[1]+(PAIDMAP[m[0]]?"（有料）":"")]);
+  opts($("#fMap"),"すべて",mo);[$("#mMap"),$("#rMap")].forEach(s=>opts(s,null,mo));
+  opts($("#fDiet"),"すべて",[...new Set(C.map(c=>c.diet).filter(Boolean))].map(x=>[x,lc(DIET,x)]).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i));
+  tcPickC=picker($("#tcPick"),{items:()=>C.filter(c=>c.tm||(c.tame!=="No"&&(c.how||c.tf))),onPick:renderTC,ph:"例：てぃらの、Rex"});tcPickC.set(CI[ls("tcsp")]?ls("tcsp"):CI.Rex?"Rex":"");
+  cgPickC=picker($("#cgPick"),{items:()=>C.filter(c=>c.cls),onPick:renderCG,ph:"生物名で探す"});cgPickC.set(CI.Rex?"Rex":"");
+  mPickD=picker($("#mDinoPick"),{items:()=>C.filter(c=>c.maps.length),onPick:()=>renderMap(),ph:"生物の生息地を重ねる（名前で探す）",allowEmpty:true});
+  tPickC=picker($("#tPick"),{items:()=>C.filter(c=>c.br&&(c.br.inc||c.br.mat)),onPick:()=>{},ph:"生物名で探す"});
+  $("#tcLv").value=ls("tlv")||150;$("#tcMul").value=ls("tmul")||1;
+  $("#spList").innerHTML=C.filter(c=>c.tame!=="No").map(c=>`<option value="${esc(nm(c))}">`).join("");
+  renderAll();route();
+}).catch(()=>{$("#dcount").textContent="データを読み込めませんでした。ページを開き直してください。"});
+initDb();
+}
+</script>
+</body>
+</html>
