@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ARK攻略ノート</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1f4a33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARKノート">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="ARK: Survival Ascended の日本語攻略ノート。生物図鑑、テイム計算、11マップの素材と生息地を拡大できる地図、素材の集め方、ブリーディングの個体管理とタイマー、コマンド集が広告なしで使える。濃い緑と生成りの手帳風デザインで、スマホでは画面下のタブで切り替える。ARK攻略アプリ、恐竜図鑑、テイム計算機、リソースマップとも。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -84,6 +92,7 @@ details.more summary::-webkit-details-marker{display:none}
 .chip.p{background:var(--hot);color:#fff}
 .chip.new{background:#e0a21b;color:#1d2a20}
 .empty{padding:28px;text-align:center;color:var(--mut);background:var(--paper);border-radius:14px;border:1px dashed var(--line)}
+.inst{display:flex;align-items:center;gap:12px;background:var(--paper);border:1.5px solid var(--jg2);border-radius:14px;padding:10px 12px;margin:0 0 14px;box-shadow:var(--sh)}.inst[hidden]{display:none}.inst img{border-radius:10px;flex:none}.inst .ix{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mut)}.inst .ix b{font-size:15px;color:var(--ink)}.inst .x{border:0;background:none;color:var(--mut);font-size:22px;min-width:44px;min-height:44px;cursor:pointer}.steps2{margin:6px 0 0;padding-left:1.4em;line-height:1.8}.appst{font-weight:700}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
 .two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -268,6 +277,7 @@ footer a{color:inherit}
   </nav>
 </div>
 <main>
+  <div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="44" height="44"><div class="ix"><b>ホーム画面に追加できます</b><span id="instHow">全画面で開けて、電波がなくても使えます。</span></div><button class="btn" id="instGo" type="button" hidden>追加する</button><button class="x" id="instX" type="button" aria-label="閉じる">×</button></div>
   <section id="dinos">
     <div class="bar2">
       <div class="seg" role="group" aria-label="生息場所">
@@ -438,6 +448,7 @@ footer a{color:inherit}
     <div class="cols">
       <div><label for="memo"><h2 style="font-size:21px;margin-bottom:10px">自分用メモ</h2></label><textarea id="memo" placeholder="拠点の座標、サーバー設定など"></textarea><p class="note" id="saved"></p></div>
       <div class="panel"><h2>★お気に入りの生物</h2><div id="favs"></div></div>
+      <div class="panel" id="appPanel"><h2>アプリとして使う</h2><div id="appInfo"></div></div>
     </div>
   </section>
 </main>
@@ -493,7 +504,7 @@ const TAMEX={KO:"気絶させてから、倒れている間にエサを食べさ
 const foodsOf=c=>c.tm&&c.tm.f?c.tm.f.map(x=>x[0]).slice(0,5).join("、"):"";
 function tameFood(c){return c.tf||foodsOf(c)||[c.kibble,c.fav].filter(Boolean).join("、")}
 function howHTML(t){if(!t)return"";t=String(t);const N="①②③④⑤⑥⑦⑧⑨⑩",cut=[];let want=0;for(let i=0;i<t.length;i++){if(t[i]===N[want]&&!/[からと〜～をのまでへ]/.test(t[i+1]||"")){cut.push(i);want++}}if(cut.length<2)return`<p class="how">${esc(t)}</p>`;const pre=t.slice(0,cut[0]).trim(),parts=cut.map((c,k)=>t.slice(c+1,cut[k+1]??t.length).trim().replace(/\s*→\s*$/,""));return(pre?`<p class="how">${esc(pre)}</p>`:"")+`<ol class="hsteps">${parts.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`}
-function tameHead(c){const f=c.tame==="No"?"":tameFood(c);return`<dl class="tkv"><dt>テイム方法</dt><dd><span class="chip ${TCL[c.tame]||"no"}">${esc(TAME[c.tame]||"情報なし")}</span> ${esc(TAMEX[c.tame]||"")}</dd>${f?`<dt>テイムに使うエサ</dt><dd>${esc(f)}</dd>`:""}${c.lvr?`<dt>必要なレベル</dt><dd>プレイヤーLv${esc(c.lvr)}以上</dd>`:""}${c.tneed?`<dt>準備するもの</dt><dd>${esc(c.tneed)}</dd>`:""}${c.ttier?`<dt>レベルの段階</dt><dd>${esc(c.ttier)}</dd>`:""}${c.tfail?`<dt>失敗したとき</dt><dd>${esc(c.tfail)}</dd>`:""}</dl>${c.tuns&&c.tuns.length?`<p class="note" style="margin:6px 0 0">まだ確かでない点：${esc(c.tuns.join(" ／ "))}</p>`:""}${c.tchk?`<p class="note" style="margin:4px 0 0">テイム情報の確認日：${esc(c.tchk)}</p>`:""}${c.tgen&&c.tgen.length?`<details class="tgen" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">ドラゴントピアのドラゴン共通のルール</summary><ul class="blist">${c.tgen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}`}
+function tameHead(c){const f=c.tame==="No"?"":tameFood(c);return`<dl class="tkv"><dt>テイム方法</dt><dd><span class="chip ${TCL[c.tame]||"no"}">${esc(TAME[c.tame]||"情報なし")}</span> ${esc(TAMEX[c.tame]||"")}</dd>${f?`<dt>テイムに使うエサ</dt><dd>${esc(f)}</dd>`:""}${c.lvr?`<dt>必要なレベル</dt><dd>プレイヤーLv${esc(c.lvr)}以上</dd>`:""}${c.tneed?`<dt>準備するもの</dt><dd>${esc(c.tneed)}</dd>`:""}${c.ttier?`<dt>レベルの段階</dt><dd>${esc(c.ttier)}</dd>`:""}${c.tfail?`<dt>失敗したとき</dt><dd>${esc(c.tfail)}</dd>`:""}</dl>${c.tuns&&c.tuns.length?`<details class="tgen" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">まだ確かでない点（${c.tuns.length}件）</summary><ul class="blist">${c.tuns.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}${c.tchk?`<p class="note" style="margin:4px 0 0">テイム情報の確認日：${esc(c.tchk)}</p>`:""}${c.tgen&&c.tgen.length?`<details class="tgen" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">ドラゴントピアのドラゴン共通のルール</summary><ul class="blist">${c.tgen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${c.tgenu&&c.tgenu.length?`<p style="margin:10px 0 4px;font-weight:700">共通ルールのうち、まだ確かでない点</p><ul class="blist note">${c.tgenu.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</details>`:""}`}
 const TCL={KO:"ko",Passive:"ps",Special:"sp",No:"no"};
 const DIET={herbivore:"草食",carnivore:"肉食",omnivore:"雑食","omnivore?":"雑食",piscivore:"魚食",carrion:"腐肉食","carrion-feeder":"腐肉食","carrion feeder":"腐肉食",sanguinivore:"吸血",insectivore:"昆虫食",coprophagic:"糞食","bottom feeder":"底生",minerals:"鉱物",unknown:"不明","sweet tooth":"甘党","flame eater":"炎を食べる"};
 const DICON={"草食":["草","herb"],"肉食":["肉","meat"],"腐肉食":["肉","meat"],"吸血":["血","meat"],"雑食":["雑","omni"],"魚食":["魚","fish"],"昆虫食":["虫","omni"]};
@@ -728,7 +739,7 @@ function renderBosses(){
   const groups=bsMap?[bsMap]:[...maps,"その他"];
   let h="";
   for(const mp of groups){
-    const L=all.filter(id=>bsMap?(BG[id].maps||[]).includes(mp):home(id)===mp).sort((a,b)=>bossName(a).localeCompare(bossName(b),"ja"));
+    const L=all.filter(id=>bsMap?(BG[id].maps||[]).includes(mp):home(id)===mp).sort((a,b)=>((CI[a]&&CI[a].yomi)||bossName(a)).localeCompare((CI[b]&&CI[b].yomi)||bossName(b),"ja"));
     if(!L.length)continue;
     h+=`<h3 class="bsh">${esc(mp)}</h3>`+L.map(id=>{const g=BG[id];return`<details class="boss"><summary><b>${esc(bossName(id))}</b><span class="bm">${esc((g.maps||[]).join("・"))}</span></summary><div class="bb">${bossHTML(g,id)}</div></details>`}).join("");
   }
@@ -942,6 +953,38 @@ function renderFavs(){const f=C.filter(c=>S.favs.includes(c.id));$("#favs").inne
 $("#cmdcols").innerHTML=CMDS.map(g=>`<div class="panel"><h2>${esc(g[0])}</h2>${g[1].map(c=>cmdRow(c[0],c[1])).join("")}</div>`).join("");
 function exportData(){const d=new Date(),day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const b=new Blob([JSON.stringify({app:"ark-note",v:1,at:d.toISOString(),data:S},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ark-note-"+day+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 async function importData(f){try{const j=JSON.parse(await f.text());const d=j&&j.app==="ark-note"&&j.data;if(!d)throw 0;const n=(d.dinos||[]).length;if(!confirm("この記録を読み込みますか？（登録個体 "+n+" 体など。今このブラウザにある記録は置き換わります）"))return;for(const k of Object.keys(S)){if(k in d&&typeof d[k]===typeof S[k]){S[k]=d[k];save(k)}}renderAll();alert("読み込みました。")}catch(e){alert("このファイルは読み込めませんでした。「記録を書き出す」で作ったファイルを選んでください。")}}
+/* ---------- home screen / offline ---------- */
+const WEB_URL="https://shownet0203-dev.github.io/ark-guide/";
+const inFrame=(()=>{try{return self!==top}catch(e){return true}})();
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isMobile=isIOS||/Android/.test(navigator.userAgent);
+const OFF_CACHE="ark-note-v1",OFF_MAPS=["isl","se","ctr","abr","ext","ast","rag","val","lc","gen1","gen1o","dt"];
+const OFF_FILES=OFF_MAPS.flatMap(id=>["data/map-"+id+".json","img/map-"+id+".webp"]);
+let instEvt=null;
+async function offlineCount(){if(!("caches" in window))return -1;try{const c=await caches.open(OFF_CACHE);let n=0;for(const f of OFF_FILES)if(await c.match(f))n++;return n}catch(e){return -1}}
+async function saveAllOffline(btn){const c=await caches.open(OFF_CACHE);let n=0,bad=0;for(const f of OFF_FILES){btn.textContent="保存中… "+(++n)+"/"+OFF_FILES.length;try{if(!(await c.match(f))){const r=await fetch(f);if(r.ok)await c.put(f,r);else bad++}}catch(e){bad++}}renderAppInfo();if(bad)alert(bad+"個のファイルを保存できませんでした。電波のよい所でもう一度押してください。")}
+async function renderAppInfo(){
+  const el=$("#appInfo");if(!el)return;let h="";
+  if(inFrame){h=`<p>Claudeの外のウェブ版なら、スマホのホーム画面に追加してアプリのように使えます。</p><p><a class="btn" href="${WEB_URL}" target="_blank" rel="noopener">ウェブ版を開く</a></p><p class="note">ウェブ版：${WEB_URL}<br>ウェブ版の記録はそのブラウザに保存されます。ここで登録した個体は、ブリーディングの「バックアップ」で移せます。</p>`;el.innerHTML=h;return}
+  if(isStandalone())h+=`<p class="appst">ホーム画面から開いています。</p>`;
+  else if(instEvt)h+=`<p>ボタンを押すと、ホーム画面にアイコンが追加されます。</p><p><button class="btn" type="button" data-inst="1">ホーム画面に追加</button></p>`;
+  else if(isIOS)h+=`<p>iPhone・iPadでは次の手順で追加します。</p><ol class="steps2"><li>このページを Safari で開く</li><li>画面下（iPadは右上）の共有ボタン（四角から矢印が出たマーク）を押す</li><li>「ホーム画面に追加」を選ぶ（見つからないときは下にスクロール）</li><li>右上の「追加」を押す</li></ol>`;
+  else if(isMobile)h+=`<p>Androidでは次の手順で追加します。</p><ol class="steps2"><li>このページを Chrome で開く</li><li>右上のメニュー（︙）を押す</li><li>「ホーム画面に追加」または「アプリをインストール」を選ぶ</li></ol>`;
+  else h+=`<p>パソコンでは、Chrome・Edge のアドレスバーの右にある「インストール」マークから、アプリとして追加できます。スマホではこのページを開いて、ブラウザのメニューから「ホーム画面に追加」を選んでください。</p>`;
+  const n=await offlineCount();
+  if(n>=0){const all=n>=OFF_FILES.length;h+=`<h3 style="margin:14px 0 4px;font-size:15px">電波がないときに使う</h3><p class="note" style="margin:0 0 8px">図鑑・テイム計算・ボスなどは、一度開けば電波がなくても使えます。地図は開いたマップだけが保存されます。</p>${all?`<p class="appst">地図もすべて保存済みです。</p>`:`<p><button class="btn ghost" type="button" data-offall="1">地図もすべて保存する（約13MB）</button></p><p class="note" style="margin:4px 0 0">保存済み：${n}/${OFF_FILES.length}。Wi-Fiのときがおすすめです。</p>`}`}
+  el.innerHTML=h;
+}
+function showInstBanner(){if(inFrame||isStandalone()||ls("instX")||!isMobile)return;$("#instHow").textContent=instEvt?"全画面で開けて、電波がなくても使えます。":isIOS?"Safariの共有ボタン（四角から矢印）→「ホーム画面に追加」で追加できます。":"Chromeのメニュー（︙）→「ホーム画面に追加」で追加できます。";$("#instGo").hidden=!instEvt;$("#inst").hidden=false}
+async function promptInstall(){if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;$("#inst").hidden=true;renderAppInfo()}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEvt=e;showInstBanner();renderAppInfo()});
+addEventListener("appinstalled",()=>{instEvt=null;$("#inst").hidden=true;renderAppInfo()});
+$("#instGo").addEventListener("click",promptInstall);
+$("#instX").addEventListener("click",()=>{ls("instX",1);$("#inst").hidden=true});
+$("#appInfo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.inst)promptInstall();if(b.dataset.offall){b.disabled=true;saveAllOffline(b)}});
+if("serviceWorker" in navigator&&!inFrame&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+renderAppInfo();setTimeout(showInstBanner,2500);
 function renderAll(){renderDinos();renderBreed();renderSteps();renderFavs();$("#memo").value=S.memo||""}
 
 /* ---------- events ---------- */
@@ -1006,7 +1049,7 @@ setInterval(renderTimers,30000);
 route();renderSteps();
 Promise.all([fetch("data/creatures.json").then(r=>r.json()),fetch("data/res-index.json").then(r=>r.json()).catch(()=>({})),fetch("data/bosses.json").then(r=>r.json()).catch(()=>({}))]).then(([d,ri,bo])=>{
   RIDX=ri;BG=bo||{};
-  C=d.sort((a,b)=>nm(a).localeCompare(nm(b),"ja"));C.forEach(c=>c._s=nz(c.ja+" "+c.id+" "+(c.al||"")));CI=Object.fromEntries(C.map(c=>[c.id,c]));
+  C=d.sort((a,b)=>(a.yomi||nm(a)).localeCompare(b.yomi||nm(b),"ja"));C.forEach(c=>c._s=nz(c.ja+" "+c.id+" "+(c.al||"")));CI=Object.fromEntries(C.map(c=>[c.id,c]));
   const mo=MAPS.map(m=>[m[0],m[1]+(PAIDMAP[m[0]]?"（有料）":"")]);
   opts($("#fMap"),"すべて",mo);[$("#mMap"),$("#rMap")].forEach(s=>opts(s,null,mo));
   opts($("#fDiet"),"すべて",[...new Set(C.map(c=>c.diet).filter(Boolean))].map(x=>[x,lc(DIET,x)]).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i));
