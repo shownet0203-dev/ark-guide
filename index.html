@@ -398,7 +398,7 @@ footer a{color:inherit}
       </div>
       <div class="panel"><h2>バックアップ</h2>
         <p class="note">別の端末や記録の保管用。ファイルに書き出して別の端末で読み込むか、コピーした文字を貼り付けて読み込めます。</p>
-        <div class="row" style="margin-bottom:8px"><button class="btn ghost" id="bFExp" type="button">ファイルに書き出す</button><label class="btn ghost" style="cursor:pointer">ファイルから読み込む<input id="bFImp" type="file" accept=".json,application/json" hidden></label></div>
+        <div class="row" id="bFileRow" style="margin-bottom:8px"><button class="btn ghost" id="bFExp" type="button">ファイルに書き出す</button><label class="btn ghost" style="cursor:pointer">ファイルから読み込む<input id="bFImp" type="file" accept=".json,application/json" hidden></label></div>
         <div class="row" style="margin-bottom:8px"><button class="btn ghost" id="bExp" type="button">データをコピー</button><button class="btn ghost" id="bImp" type="button">貼り付けた内容を読み込む</button></div>
         <textarea id="bIO" style="min-height:120px" placeholder="ここに貼り付け"></textarea>
         <p class="note" id="bIOmsg"></p>
@@ -985,6 +985,7 @@ $("#instX").addEventListener("click",()=>{ls("instX",1);$("#inst").hidden=true})
 $("#appInfo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.inst)promptInstall();if(b.dataset.offall){b.disabled=true;saveAllOffline(b)}});
 if("serviceWorker" in navigator&&!inFrame&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 renderAppInfo();setTimeout(showInstBanner,2500);
+if(inFrame)$("#bFileRow").hidden=true;
 function renderAll(){renderDinos();renderBreed();renderSteps();renderFavs();$("#memo").value=S.memo||""}
 
 /* ---------- events ---------- */
