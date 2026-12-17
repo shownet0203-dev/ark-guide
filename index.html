@@ -793,7 +793,7 @@ async function drawDinoMap(){
   document.querySelectorAll("[data-dm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dm===dMap)));
   const cv=$("#dCanvas");if(!cv)return;
   dDraw={id:dMap,fr:frOf(m),land:landOf(m),rects:s?s.r:[],caves:m.caves};drawMap(cv,{...dDraw,img:mapImg(dMap)});
-  $("#dSpawn").innerHTML=s?`${s.vo?`<p class="how" style="margin:0 0 10px">このマップで出るのは亜種（${esc((s.vj||s.v).join("・"))}）だけです。</p>`:""}<dl class="kv"><dt>エリア数</dt><dd>${s.n}か所</dd>${s.b.length?`<dt>環境</dt><dd>${esc(s.b.join("、"))}</dd>`:""}<dt>多い場所</dt><dd>${s.h.map(p=>esc(p[0]+", "+p[1])+" 付近").join("<br>")}</dd>${s.v.length?`<dt>亜種</dt><dd>${esc((s.vj||s.v).join("、"))}</dd>`:""}</dl><p class="note" style="margin-top:8px">オレンジ＝出現エリア、◉＝洞窟の入口。地図は緯度（縦）・経度（横）。</p><button class="btn ghost sm" type="button" data-gocr="${esc(dMap)}">マップで大きく見る</button>`:'<p class="note">データなし</p>';
+  $("#dSpawn").innerHTML=s?`${s.vo?`<p class="how" style="margin:0 0 10px">このマップで出るのは亜種（${esc((s.vj||s.v).join("・"))}）だけです。</p>`:""}<dl class="kv"><dt>エリア数</dt><dd>${s.n}か所</dd>${s.b.length?`<dt>環境</dt><dd>${esc(s.b.join("、"))}</dd>`:""}<dt>多い場所</dt><dd>${s.h.map(p=>esc(p[0]+", "+p[1])+" 付近").join("<br>")}</dd>${s.v.length?`<dt>亜種</dt><dd>${esc((s.vj||s.v).join("、"))}</dd>`:""}</dl>${s.nt?`<p class="note" style="margin:6px 0 0">${esc(s.nt)}</p>`:""}<p class="note" style="margin-top:8px">オレンジ＝出現エリア、◉＝洞窟の入口。地図は緯度（縦）・経度（横）。</p><button class="btn ghost sm" type="button" data-gocr="${esc(dMap)}">マップで大きく見る</button>`:'<p class="note">データなし</p>';
 }
 
 /* ---------- maps tab ---------- */
@@ -825,7 +825,7 @@ async function renderMap(){
   const dn=mPickD?mPickD.get():"",s=dn?m.spawn[dn]:null;
   mDraw={id,cf,land:landOf(m),rects:s?s.r:null,layers,caves:mShowMarks?m.caves:null,marks:mShowMarks?m.marks:null};
   drawMain();
-  $("#mNote").textContent=srcNote(m)+(dn&&!s?" この生物はこのマップには出現しません。":dn&&s&&s.vo?" このマップで出るのは亜種（"+(s.vj||s.v).join("・")+"）だけです。":"");
+  $("#mNote").textContent=srcNote(m)+(dn&&!s?" この生物はこのマップには出現しません。":dn&&s&&s.vo?" このマップで出るのは亜種（"+(s.vj||s.v).join("・")+"）だけです。":"")+(dn&&s&&s.nt?" "+s.nt:"");
   let h="";
   if(mMark)h+=hereHTML(m,id);
   if(dn&&s)h+=`<h3>${esc(nm(CI[dn]))}の多い場所</h3><ol class="spots">${s.h.map(p=>`<li><button type="button" data-go="${id}|${p[0]}|${p[1]}|"><span class="co">${esc(p[0]+", "+p[1])}</span><em>${esc(s.b.join("、"))}</em><em></em></button></li>`).join("")}</ol>`;
