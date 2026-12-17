@@ -462,7 +462,7 @@ footer a{color:inherit}
     </div>
   </section>
 </main>
-<footer>生物・テイム・生息地のデータは <a href="https://ark.wiki.gg/" target="_blank" rel="noopener">ARK Official Community Wiki</a>（英語版・日本語版、CC BY-NC-SA 4.0）、素材の位置・オベリスク・見張り塔は <a href="https://www.cynickalsoftware.com/asa-spawn-map.html" target="_blank" rel="noopener">CyNickal Software の ASA Spawn Map</a>（ゲームファイル ver 1.101 から読み出したデータ）をもとに作成。地図の画像は ARK Official Community Wiki のマップ画像です（元はゲーム内の地図で、権利は Studio Wildcard にあります）。洞窟の中か外かは wiki の洞窟の印から判定し、アストレオスとロストコロニーはゲームデータの洞窟の補給物資と洞窟の生物の出現場所から推定しています。日本語名はゲーム内の表記に合わせています（新しい生物・素材は仮の読み）。座標はゲーム内の緯度・経度。アップデートで変わることがあります。</footer>
+<footer>生物・テイムのデータは <a href="https://ark.wiki.gg/" target="_blank" rel="noopener">ARK Official Community Wiki</a>（英語版・日本語版、CC BY-NC-SA 4.0）、生物の出現エリア・素材の位置・オベリスク・見張り塔は <a href="https://www.cynickalsoftware.com/asa-spawn-map.html" target="_blank" rel="noopener">CyNickal Software の ASA Spawn Map</a>（ゲームファイル ver 1.101 から読み出したデータ）をもとに作成。12/15の更新で変わったZuffinの出現場所と、ドラゴンの「多い場所」は <a href="https://quietlyascended.com/guides/dragontopia/" target="_blank" rel="noopener">Quietly Ascended</a> が湧き直しで数えた結果です。地図の画像は ARK Official Community Wiki のマップ画像です（元はゲーム内の地図で、権利は Studio Wildcard にあります）。洞窟の中か外かは wiki の洞窟の印から判定し、アストレオスとロストコロニーはゲームデータの洞窟の補給物資と洞窟の生物の出現場所から推定しています。日本語名はゲーム内の表記に合わせています（新しい生物・素材は仮の読み）。座標はゲーム内の緯度・経度。アップデートで変わることがあります。</footer>
 
 <nav class="bnav" id="bnav" aria-label="ページ">
   <a href="#dinos"><svg class="ico"><use href="#i-book"/></svg>図鑑</a>
@@ -793,7 +793,7 @@ async function drawDinoMap(){
   document.querySelectorAll("[data-dm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dm===dMap)));
   const cv=$("#dCanvas");if(!cv)return;
   dDraw={id:dMap,fr:frOf(m),land:landOf(m),rects:s?s.r:[],caves:m.caves};drawMap(cv,{...dDraw,img:mapImg(dMap)});
-  $("#dSpawn").innerHTML=s?`${s.vo?`<p class="how" style="margin:0 0 10px">このマップで出るのは亜種（${esc((s.vj||s.v).join("・"))}）だけです。</p>`:""}<dl class="kv"><dt>エリア数</dt><dd>${s.n}か所</dd>${s.b.length?`<dt>環境</dt><dd>${esc(s.b.join("、"))}</dd>`:""}<dt>多い場所</dt><dd>${s.h.map(p=>esc(p[0]+", "+p[1])+" 付近").join("<br>")}</dd>${s.v.length?`<dt>亜種</dt><dd>${esc((s.vj||s.v).join("、"))}</dd>`:""}</dl>${s.nt?`<p class="note" style="margin:6px 0 0">${esc(s.nt)}</p>`:""}<p class="note" style="margin-top:8px">オレンジ＝出現エリア、◉＝洞窟の入口。地図は緯度（縦）・経度（横）。</p><button class="btn ghost sm" type="button" data-gocr="${esc(dMap)}">マップで大きく見る</button>`:'<p class="note">データなし</p>';
+  $("#dSpawn").innerHTML=s?`${s.vo?`<p class="how" style="margin:0 0 10px">このマップで出るのは亜種（${esc((s.vj||s.v).join("・"))}）だけです。</p>`:""}<dl class="kv"><dt>エリア数</dt><dd>${s.n}か所</dd>${s.b.length?`<dt>環境</dt><dd>${esc(s.b.join("、"))}</dd>`:""}<dt>多い場所</dt><dd>${s.h.map(p=>esc(p[0]+", "+p[1])+" 付近").join("<br>")}</dd>${s.v.length?`<dt>亜種</dt><dd>${esc((s.vj||s.v).join("、"))}</dd>`:""}</dl>${s.nt?`<p class="note" style="margin:6px 0 0">${esc(s.nt)}</p>`:""}<p class="note" style="margin-top:8px">オレンジ＝出現エリア（ゲームデータ ver 1.101）、◉＝洞窟の入口。「多い場所」は出現エリアの広さと出やすさからの目安。地図は緯度（縦）・経度（横）。</p><button class="btn ghost sm" type="button" data-gocr="${esc(dMap)}">マップで大きく見る</button>`:'<p class="note">データなし</p>';
 }
 
 /* ---------- maps tab ---------- */
