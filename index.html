@@ -79,6 +79,13 @@ details.more summary::-webkit-details-marker{display:none}
 .card:hover{border-color:var(--jg2)}
 .dt{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 19px "Dela Gothic One",sans-serif;grid-row:span 3;align-self:start}
 .d-meat{background:#b5452b}.d-herb{background:#3d7f4b}.d-omni{background:#b07a12}.d-fish{background:#2f6aa8}.d-oth{background:#707a72}.d-res{background:var(--hot)}
+.d-art{background:#b8860b}
+.art{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px;cursor:pointer;font-size:14px;line-height:1.5;color:inherit}
+.art:hover{background:var(--chip)}
+.art b{font-size:15px}.art .co{font-variant-numeric:tabular-nums;font-weight:700;margin-left:6px}
+.art small{display:block;color:var(--mut);font-size:12.5px}
+.art .ok{white-space:nowrap;display:inline-block;font-size:11px;border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:6px;color:var(--mut)}
+.artlist{margin-top:10px}.artlist>summary{cursor:pointer;font-weight:700;font-size:16px;padding:6px 0}
 .card b.cn{font:400 17px/1.25 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;padding-right:22px}
 .card .en{font-size:12px;color:var(--mut);margin-top:-2px}
 .card .cm{font-size:12.5px;color:var(--mut);grid-column:2}
@@ -590,7 +597,7 @@ function save(k){
 
 /* ---------- data ---------- */
 let C=[],CI={},RIDX={};const MC={};
-async function loadMap(id){if(!MC[id]){const r=await fetch("data/map-"+id+".json");MC[id]=await r.json()}return MC[id]}
+async function loadMap(id){if(!MC[id]){const r=await fetch("data/map-"+id+".json");MC[id]=await r.json();MC[id]._id=id}return MC[id]}
 const nm=c=>c.ja||c.id;const sub=c=>c.yomi?"読み："+c.yomi+"（ゲーム内は英語表記）":c.id;
 const MAPEN={"The Island":"アイランド","Scorched Earth":"スコーチドアース","The Center":"センター","Aberration":"アベレーション","Extinction":"エクスティンクション","Astraeos":"アストレオス","Ragnarok":"ラグナロク","Valguero":"バルゲロ","Lost Colony":"ロストコロニー","Genesis: Part 1":"ジェネシス1","Dragontopia":"ドラゴントピア"};
 const whereOf=c=>c.where||(c.dlc?c.dlc.split(/,\s*/).filter(x=>MAPEN[x]).map(x=>MAPEN[x]).join("・"):"");
@@ -630,6 +637,8 @@ function drawMap(cv,o){syncMv();
   if(o.marks)for(const m of o.marks){const x=X(m[1]),y=Y(m[0]);g.lineWidth=2;g.strokeStyle=paper;
     if(m[2]==="obelisk"){const oc=OBC[String(m[3]).split(" ")[0]]||["","#888"];g.fillStyle=oc[1];g.beginPath();g.moveTo(x,y-9);g.lineTo(x+6,y);g.lineTo(x,y+9);g.lineTo(x-6,y);g.closePath();g.stroke();g.fill();g.font="bold 12px sans-serif";g.fillStyle=ink;g.fillText(oc[0],x+8,y+4)}
     else{g.fillStyle=ink;g.beginPath();g.rect(x-3.5,y-3.5,7,7);g.stroke();g.fill()}}
+  if(o.arts)for(const a of o.arts){const x=X(a.lo),y=Y(a.la);if(x<-12||y<-12||x>W+12||y>H+12)continue;g.beginPath();for(let i=0;i<10;i++){const r=i%2?5:11.5,t=-Math.PI/2+i*Math.PI/5;g.lineTo(x+r*Math.cos(t),y+r*Math.sin(t))}g.closePath();g.fillStyle="#ffcf4a";g.fill();g.lineWidth=1.6;g.strokeStyle="#3b2a00";g.stroke();
+    if(v.z>=2.5){const t=artJ(a.k).replace("のアーティファクト","");g.font="bold 12px sans-serif";g.lineWidth=3;g.strokeStyle=paper;g.strokeText(t,x+11,y+4);g.fillStyle=ink;g.fillText(t,x+11,y+4)}}
   if(o.mark){const x=X(o.mark[1]),y=Y(o.mark[0]);g.strokeStyle="#d9541e";g.lineWidth=3;g.beginPath();g.arc(x,y,10,0,7);g.moveTo(x-17,y);g.lineTo(x-6,y);g.moveTo(x+6,y);g.lineTo(x+17,y);g.moveTo(x,y-17);g.lineTo(x,y-6);g.moveTo(x,y+6);g.lineTo(x,y+17);g.stroke()}
   g.restore();
   g.fillStyle=ink;g.font="11px sans-serif";g.textAlign="center";
@@ -643,7 +652,7 @@ const layerOf=(k,m)=>{const c=RC[k]||"#999999",l=lum(c);return{p:m.res[k].p,c,s:
 function landOf(m){if(m._land)return m._land;const s=new Set(),out=[];const add=(a,b)=>{const key=a+","+b;if(!s.has(key)){s.add(key);out.push([a,b])}};for(const k in m.res)for(const p of m.res[k].p)add(p[0],p[1]);for(const k in m.spawn)for(const q of m.spawn[k].r.slice(0,6)){if((q[2]-q[0])*(q[3]-q[1])<400)for(let a=Math.ceil(q[0]);a<=q[2];a+=2)for(let b=Math.ceil(q[1]);b<=q[3];b+=2)add(a,b)}return m._land=out}
 const caveSplit=m=>m.cave==="wiki"||m.cave==="est";
 function caveNote(m){return m.cave==="est"?"●＝地上、▲＝洞窟の中の素材（推定）。ゲームデータの「洞窟の中の補給物資」と「洞窟の生物の出現場所」の近くを洞窟の中としています。大きな洞窟だけなので、小さな洞窟の中の素材は ● のことがあります。":m.cave==="wiki"?"●＝地上、▲＝洞窟の中の素材（wiki の洞窟の印をもとに判定。洞窟の入口付近は分かれ目がずれることがあります）。":m.cave==="none"?"このマップには洞窟がないため、素材はすべて地上です（ゲームデータに洞窟のエリアがありません）。":m.cave==="unknown"?"このマップは素材が洞窟の中か外かを判定できるデータがありません。◉の洞窟の入口を目安にしてください。":""}
-function srcNote(m){return(m.src==="game"?"素材の点はゲームデータ（ver 1.101）から読み出した、ノードが出る場所です（今あるかどうかではありません）。":m.src==="mix"?"金属・水晶・黒曜石・原油・シリカ真珠は wiki、ほかはゲームデータ（ver 1.101）の位置です。":"")+caveNote(m)+"◆＝オベリスク"+((m.marks||[]).some(x=>x[2]==="tower")?"、■＝見張り塔":"")+((m.caves||[]).length?"、◉＝洞窟の入口":"")+"。"}
+function srcNote(m){return(m.src==="game"?"素材の点はゲームデータ（ver 1.101）から読み出した、ノードが出る場所です（今あるかどうかではありません）。":m.src==="mix"?"金属・水晶・黒曜石・原油・シリカ真珠は wiki、ほかはゲームデータ（ver 1.101）の位置です。":"")+caveNote(m)+"◆＝オベリスク"+((m.marks||[]).some(x=>x[2]==="tower")?"、■＝見張り塔":"")+((m.caves||[]).length?"、◉＝洞窟の入口":"")+(ART.maps[m._id]?"、★＝アーティファクト":"")+"。"}
 
 /* ---------- searchable creature picker ---------- */
 function picker(el,{items,onPick,ph,allowEmpty}){
@@ -707,6 +716,7 @@ let fy="",fRide=false,fFav=false;
 function opts(sel,first,list){sel.innerHTML=(first!=null?`<option value="">${esc(first)}</option>`:"")+list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}
 function card(c){const[d,cl]=dIcon(c);return`<button class="card" type="button" data-d="${esc(c.id)}"><span class="dt d-${cl}" aria-hidden="true">${esc(d)}</span><b class="cn">${esc(nm(c))}</b>${S.favs.includes(c.id)?'<span class="star" aria-label="お気に入り">★</span>':""}<span class="en">${esc(c.yomi?"読み："+c.yomi:c.id)}</span><span class="row">${isNew(c)?'<span class="chip new">NEW</span>':""}<span class="chip ${TCL[c.tame]||"no"}">${esc(TAME[c.tame]||"情報なし")}</span>${c.boss?'<span class="chip">ボス</span>':""}${typeOf(c)!=="land"?`<span class="chip">${TYPEJ[typeOf(c)]}</span>`:""}${rideable(c)?'<span class="chip">騎乗</span>':""}${c.paid?`<span class="chip p">${esc(c.paid.replace(/^有料(DLC|マップ限定): /,"有料: "))}</span>`:""}</span><span class="cm">${esc(mapsText(c))}</span></button>`}
 const RESLIST=()=>{const used=new Set(GUIDE.flatMap(g=>g[6]||[g[0]]));return[...GUIDE.map(g=>({k:g[0],name:g[1],keys:g[6]||[g[0]],g,s:g[1]+" "+g[5]})),...Object.keys(RJ).filter(k=>!used.has(k)&&RIDX[k]).map(k=>({k,name:RJ[k],keys:[k],g:null,s:RJ[k]+" "+(RK[k]||"")}))]};
+function artHits(q){if(!q)return[];return Object.entries(ART.types).filter(([k,t])=>nz(t.j+" "+t.y+" "+k+" アーティファクト").includes(q)).map(([k,t])=>({k,j:t.j,maps:MAPS.filter(m=>(ART.maps[m[0]]||[]).some(a=>a.k===k)).map(m=>m[0])})).filter(x=>x.maps.length)}
 function resHits(q){if(!q)return[];return RESLIST().filter(r=>nz(r.s).includes(q))}
 function filtersOn(){return[$("#fMap").value,$("#fTame").value,$("#fDiet").value,$("#fSort").value,!$("#fPaid").checked].filter(Boolean).length}
 function renderDinos(){
@@ -714,17 +724,20 @@ function renderDinos(){
   let r=C.filter(c=>(!q||c._s.includes(q))&&(!fm||c.maps.includes(fm))&&(!ft||c.tame===ft)&&(!fd||lc(DIET,c.diet)===lc(DIET,fd))&&(!fy||typeOf(c)===fy)&&(!fRide||rideable(c))&&(paid||!c.paid)&&(!fFav||S.favs.includes(c.id)));
   if($("#fSort").value==="new")r=[...r].sort((a,b)=>asaTime(b)-asaTime(a));
   else if(q)r=[...r].sort((a,b)=>(nz(nm(b)).startsWith(q)?1:0)-(nz(nm(a)).startsWith(q)?1:0));
-  const rh=resHits(q),fn=filtersOn();
+  const rh=resHits(q),ah=artHits(q),fn=filtersOn();
   $("#fN").textContent=fn?"（"+fn+"）":"";
   $("#fClr").hidden=!(fn||fy||fRide||fFav||q);
-  $("#dcount").textContent=r.length+" 種類（全 "+C.length+"）"+(rh.length?"・素材 "+rh.length+" 件":"");
-  $("#dlist").innerHTML=rh.map(g=>`<button class="card" type="button" data-res="${esc(g.k)}"><span class="dt d-res" aria-hidden="true">素</span><b class="cn">${esc(g.name)}</b><span class="en">素材</span><span class="row">${g.g&&g.g[2]?`<span class="chip">おすすめ：${esc(g.g[2].split("、")[0])}</span>`:""}</span><span class="cm">集め方と多い場所を見る →</span></button>`).join("")+(r.length?r.map(card).join(""):rh.length?"":'<div class="empty">見つかりませんでした。カタカナ・ひらがな・英語名のどれでも探せます。条件を付けている場合はクリアしてみてください。</div>');
+  $("#dcount").textContent=r.length+" 種類（全 "+C.length+"）"+(rh.length?"・素材 "+rh.length+" 件":"")+(ah.length?"・アーティファクト "+ah.length+" 件":"");
+  $("#dlist").innerHTML=rh.map(g=>`<button class="card" type="button" data-res="${esc(g.k)}"><span class="dt d-res" aria-hidden="true">素</span><b class="cn">${esc(g.name)}</b><span class="en">素材</span><span class="row">${g.g&&g.g[2]?`<span class="chip">おすすめ：${esc(g.g[2].split("、")[0])}</span>`:""}</span><span class="cm">集め方と多い場所を見る →</span></button>`).join("")+ah.map(a=>`<button class="card" type="button" data-art="${esc(a.k)}"><span class="dt d-art" aria-hidden="true">★</span><b class="cn">${esc(a.j)}</b><span class="en">${esc(a.k)}</span><span class="row">${a.maps.map(m=>`<span class="chip">${esc(MAPN[m])}</span>`).join("")}</span><span class="cm">場所を地図で見る →</span></button>`).join("")+(r.length?r.map(card).join(""):rh.length||ah.length?"":'<div class="empty">見つかりませんでした。カタカナ・ひらがな・英語名のどれでも探せます。条件を付けている場合はクリアしてみてください。</div>');
   const fv=C.filter(c=>S.favs.includes(c.id)),rc=recent.filter(id=>CI[id]);
   $("#recent").innerHTML=(rc.length?'<span class="lab">最近見た</span>'+rc.map(id=>`<button class="f sm" type="button" data-d="${esc(id)}">${esc(nm(CI[id]))}</button>`).join(""):"")+(fv.length?'<span class="lab" style="margin-left:8px">★</span>'+fv.map(c=>`<button class="f sm" type="button" data-d="${esc(c.id)}">${esc(nm(c))}</button>`).join(""):"");
   $("#recent").hidden=!(rc.length||fv.length);
 }
 /* ---------- bosses ---------- */
-let BG={},bsMap="";
+let BG={},bsMap="",ART={types:{},maps:{}},mShowArts=ls("marts")!==false;
+const dOrd=(a,id)=>{const l=((a.u||[]).find(x=>x[0]===id)||[])[1]||"";return["ガンマ","ベータ","アルファ"].findIndex(d=>l.includes(d))},f1=x=>(+x).toFixed(1),artJ=k=>(ART.types[k]||{}).j||k;
+const artPlace=a=>[a.w,a.n].filter(Boolean).join("・");
+function artRow(a,mid,showMap){return`<button class="art" type="button" data-go="${mid}|${a.la}|${a.lo}|"><b>★ ${esc(artJ(a.k))}</b><span class="co">${esc(f1(a.la)+", "+f1(a.lo))}</span>${a.ok?'<span class="ok">照合済み</span>':""}<small>${showMap?esc(MAPN[mid])+"・":""}${esc(artPlace(a))}${a.ce&&a.w!=="ボスの報酬"?"（入口 "+esc(f1(a.ce[0])+", "+f1(a.ce[1]))+"）":""}</small>${a.u&&a.u.length?`<small>使うボス：${esc(a.u.map(x=>x[1]).join("、"))}</small>`:showMap?"":"<small>このマップのボスでは使いません</small>"}${a.nt?`<small>${esc(a.nt)}</small>`:""}</button>`}
 const bossName=id=>(CI[id]?nm(CI[id]):(BG[id]&&BG[id].ja)||id).replace(/（ボス）$/,"");
 const lvText=v=>!v?"":/^\d+$/.test(String(v))?"プレイヤーLv"+v+"以上":String(v);
 const ulist=a=>a&&a.length?`<ul class="blist">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
@@ -732,6 +745,8 @@ function bossHTML(g,id,inDetail){
   const kv=[["マップ",(g.maps||[]).join("・")],["戦う場所",g.where],["持ち込み制限",g.limits],["ボスの特徴",g.boss]].filter(x=>x[1]);
   let h=kv.length?`<dl class="kv">${kv.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl>`:"";
   if(g.summon&&g.summon.length)h+=`<h4 class="bh">召喚に必要なもの</h4><div class="sum">${g.summon.map(s=>`<div class="srow"><b>${esc(s.diff||"")}</b><span>${esc(s.items||"—")}</span>${s.lv?`<em>${esc(lvText(s.lv))}</em>`:""}</div>`).join("")}</div>`;
+  const ar=MAPS.filter(m=>(g.maps||[]).includes(m[1])).flatMap(m=>(ART.maps[m[0]]||[]).filter(a=>(a.u||[]).some(x=>x[0]===id)).map(a=>[m[0],a])).map((x,i)=>[x,i]).sort((p,q)=>dOrd(p[0][1],id)-dOrd(q[0][1],id)||p[1]-q[1]).map(x=>x[0]);
+  if(ar.length)h+=`<h4 class="bh">アーティファクトの場所</h4><p class="note" style="margin:0 0 4px">押すとマップで場所を表示します。</p>${ar.map(([mid,a])=>artRow(a,mid,true)).join("")}`;
   if(g.fight&&g.fight.length)h+=`<h4 class="bh">攻撃と動き</h4>${ulist(g.fight)}`;
   if(g.tips&&g.tips.length)h+=`<h4 class="bh">攻略のコツ</h4>${ulist(g.tips)}`;
   const kv2=[["報酬",g.rewards],["ASAでの変更",g.asa]].filter(x=>x[1]);
@@ -820,16 +835,17 @@ async function renderMap(){
   if(mFrId!==id){mFrId=id;mFr=frOf(m);mView=v0(mFr)}
   if(mGo){setView(3,mGo[0],mGo[1]);mGo=null}else setView(mView.z,mView.cx,mView.cy);
   const cf=caveSplit(m)?mCave:"";
-  $("#mLegend").innerHTML=(caveSplit(m)&&keys.length?`<div class="lg"><span class="lgh">洞窟の中か外か</span><div class="seg" role="group" aria-label="洞窟の中か外か">${[["","すべて"],["out","● 地上だけ"],["in","▲ 洞窟の中だけ"]].map(([v,t])=>`<button type="button" data-mc="${v}" aria-pressed="${cf===v}">${t}</button>`).join("")}</div></div>`:"")+(keys.length?grp.map(([t,ks])=>`<div class="lg"><span class="lgh">${esc(t)}</span><div class="row">${ks.map(k=>`<button class="f sm" type="button" data-ml="${k}" aria-pressed="${mLayers.has(k)}"><span class="dot" style="background:${RC[k]||"#999"}"></span>${esc(RJ[k]||k)}</button>`).join("")}</div></div>`).join("")+`<div class="lg"><div class="row"><button class="f sm" type="button" data-ml="__img" aria-pressed="${imgOn}">地図の画像</button><button class="f sm" type="button" data-ml="__marks" aria-pressed="${mShowMarks}">洞窟の入口・オベリスク・見張り塔</button><button class="link" type="button" data-ml="__none">素材を全部消す</button></div></div>`:'<p class="note">このマップの素材位置データはまだありません（生物の生息地は重ねられます）。</p>');
+  $("#mLegend").innerHTML=(caveSplit(m)&&keys.length?`<div class="lg"><span class="lgh">洞窟の中か外か</span><div class="seg" role="group" aria-label="洞窟の中か外か">${[["","すべて"],["out","● 地上だけ"],["in","▲ 洞窟の中だけ"]].map(([v,t])=>`<button type="button" data-mc="${v}" aria-pressed="${cf===v}">${t}</button>`).join("")}</div></div>`:"")+(keys.length?grp.map(([t,ks])=>`<div class="lg"><span class="lgh">${esc(t)}</span><div class="row">${ks.map(k=>`<button class="f sm" type="button" data-ml="${k}" aria-pressed="${mLayers.has(k)}"><span class="dot" style="background:${RC[k]||"#999"}"></span>${esc(RJ[k]||k)}</button>`).join("")}</div></div>`).join("")+`<div class="lg"><div class="row"><button class="f sm" type="button" data-ml="__img" aria-pressed="${imgOn}">地図の画像</button><button class="f sm" type="button" data-ml="__marks" aria-pressed="${mShowMarks}">洞窟の入口・オベリスク・見張り塔</button>${ART.maps[id]?`<button class="f sm" type="button" data-ml="__arts" aria-pressed="${mShowArts}">★ アーティファクト</button>`:""}<button class="link" type="button" data-ml="__none">素材を全部消す</button></div></div>`:'<p class="note">このマップの素材位置データはまだありません（生物の生息地は重ねられます）。</p>');
   const layers=keys.filter(k=>mLayers.has(k)).map(k=>layerOf(k,m));
   const dn=mPickD?mPickD.get():"",s=dn?m.spawn[dn]:null;
-  mDraw={id,cf,land:landOf(m),rects:s?s.r:null,layers,caves:mShowMarks?m.caves:null,marks:mShowMarks?m.marks:null};
+  mDraw={id,cf,land:landOf(m),rects:s?s.r:null,layers,caves:mShowMarks?m.caves:null,marks:mShowMarks?m.marks:null,arts:mShowArts?ART.maps[id]:null};
   drawMain();
   $("#mNote").textContent=srcNote(m)+(dn&&!s?" この生物はこのマップには出現しません。":dn&&s&&s.vo?" このマップで出るのは亜種（"+(s.vj||s.v).join("・")+"）だけです。":"")+(dn&&s&&s.nt?" "+s.nt:"");
   let h="";
   if(mMark)h+=hereHTML(m,id);
   if(dn&&s)h+=`<h3>${esc(nm(CI[dn]))}の多い場所</h3><ol class="spots">${s.h.map(p=>`<li><button type="button" data-go="${id}|${p[0]}|${p[1]}|"><span class="co">${esc(p[0]+", "+p[1])}</span><em>${esc(s.b.join("、"))}</em><em></em></button></li>`).join("")}</ol>`;
   h+=keys.filter(k=>mLayers.has(k)).map(k=>spotList(k,m.res[k],id,cf)).join("");
+  if(ART.maps[id]&&mShowArts)h+=`<details class="artlist" open><summary>★ アーティファクト（${ART.maps[id].length}）</summary><p class="note" style="margin:0 0 4px">位置はゲームデータ（ver 1.101）。「照合済み」は wiki の洞窟データか攻略サイトの座標と合っているもの。洞窟・場所の名前は wiki とゲームデータの英語名です。</p>${ART.maps[id].map(a=>artRow(a,id,false)).join("")}</details>`;
   if(m.caves&&m.caves.length)h+=`<h3>洞窟</h3><ol class="spots">${m.caves.map(c=>`<li><button type="button" data-go="${id}|${c.la}|${c.lo}|"><span class="co">${esc(c.la)}, ${esc(c.lo)}</span><em style="font-size:13px;color:inherit">${esc(c.n)}</em><em></em></button></li>`).join("")}</ol>`;
   $("#mSide").innerHTML=h||'<p class="note">地図の下の素材ボタンを押すと、多い場所の一覧が出ます。</p>';
 }
@@ -840,7 +856,8 @@ function hereHTML(m,id){
   const sp=Object.entries(m.spawn).filter(([cid,s])=>s.r.some(q=>la>=q[0]-0.5&&la<=q[2]+0.5&&lo>=q[1]-0.5&&lo<=q[3]+0.5)).map(([cid])=>cid).filter(cid=>CI[cid]).slice(0,14);
   let lm=null,lb=3;for(const x of m.marks||[]){const d=Math.hypot(x[0]-la,x[1]-lo);if(d<lb){lb=d;lm=x}}
   const lmName=lm?(lm[2]==="obelisk"?((OBC[String(lm[3]).split(" ")[0]]||["",""])[0]+"のオベリスク"):"見張り塔（"+lm[3]+"）")+"："+lm[0]+", "+lm[1]:"";
-  return`<div class="here"><h3>緯度 ${la}, 経度 ${lo}</h3>${lmName?`<p style="margin:0 0 6px">${esc(lmName)}</p>`:""}<p style="margin:0 0 6px;font-size:14px"><b>近くの素材：</b>${near.length?near.slice(0,6).map(x=>esc(RJ[x[0]]||x[0])+(x[2]?"（洞窟の中）":"")).join("、"):"なし"}</p>${sp.length?`<p style="margin:0 0 4px;font-size:14px"><b>この辺りに出る生物</b></p><div class="row">${sp.map(cid=>`<button class="f sm" type="button" data-d="${esc(cid)}">${esc(nm(CI[cid]))}</button>`).join("")}</div>`:""}</div>`;
+  const na=(ART.maps[id]||[]).filter(a=>Math.hypot(a.la-la,a.lo-lo)<1.5);
+  return`<div class="here"><h3>緯度 ${la}, 経度 ${lo}</h3>${na.map(a=>artRow(a,id,false)).join("")}${lmName?`<p style="margin:0 0 6px">${esc(lmName)}</p>`:""}<p style="margin:0 0 6px;font-size:14px"><b>近くの素材：</b>${near.length?near.slice(0,6).map(x=>esc(RJ[x[0]]||x[0])+(x[2]?"（洞窟の中）":"")).join("、"):"なし"}</p>${sp.length?`<p style="margin:0 0 4px;font-size:14px"><b>この辺りに出る生物</b></p><div class="row">${sp.map(cid=>`<button class="f sm" type="button" data-d="${esc(cid)}">${esc(nm(CI[cid]))}</button>`).join("")}</div>`:""}</div>`;
 }
 function pickAt(e){
   const cv=$("#mCanvas"),r=cv.getBoundingClientRect(),q=viewXY(cv,mView,mFr),{pad,S2}=q;
@@ -1005,6 +1022,7 @@ document.addEventListener("click",e=>{
   if(ds.close!==undefined)t.closest("dialog").close();
   else if(ds.closego!==undefined){$("#more").close()}
   else if(ds.d){openDino(ds.d)}
+  else if(ds.art){const L=MAPS.map(m=>m[0]).filter(m=>(ART.maps[m]||[]).some(a=>a.k===ds.art)),pref=[$("#fMap").value,$("#mMap").value].find(m=>L.includes(m))||L[0],a=ART.maps[pref].find(a=>a.k===ds.art);mShowArts=true;$("#q").value="";renderDinos();goMap(pref,a.la,a.lo,null)}
   else if(ds.res){rSel=ds.res;$("#q").value="";renderDinos();location.hash="res"}
   else if(ds.jump){e.preventDefault();$("#"+ds.jump)?.scrollIntoView({behavior:"smooth",block:"start"})}
   else if(ds.dm){dMap=ds.dm;drawDinoMap()}
@@ -1013,7 +1031,7 @@ document.addEventListener("click",e=>{
   else if(ds.bsm!==undefined){bsMap=ds.bsm;renderBosses()}
   else if(ds.mc!==undefined){mCave=ds.mc;renderMap()}
   else if(ds.mv){const on=ds.mv==="img";if(on!==imgOn){imgOn=on;ls("mimg",imgOn);if($("#maps").classList.contains("on"))renderMap();redrawMaps()}else syncMv()}
-  else if(ds.ml){if(ds.ml==="__img"){imgOn=!imgOn;ls("mimg",imgOn);renderMap();redrawMaps();return}if(ds.ml==="__marks")mShowMarks=!mShowMarks;else if(ds.ml==="__none")mLayers.clear();else mLayers.has(ds.ml)?mLayers.delete(ds.ml):mLayers.add(ds.ml);ls("mlayers",[...mLayers]);renderMap()}
+  else if(ds.ml){if(ds.ml==="__img"){imgOn=!imgOn;ls("mimg",imgOn);renderMap();redrawMaps();return}if(ds.ml==="__marks")mShowMarks=!mShowMarks;else if(ds.ml==="__arts"){mShowArts=!mShowArts;ls("marts",mShowArts)}else if(ds.ml==="__none")mLayers.clear();else mLayers.has(ds.ml)?mLayers.delete(ds.ml):mLayers.add(ds.ml);ls("mlayers",[...mLayers]);renderMap()}
   else if(ds.z){if(ds.z==="fit"){mView=v0(mFr);drawMain()}else zoomAt(ds.z==="in"?1.6:1/1.6)}
   else if(ds.go){const[id,la,lo,k,many]=ds.go.split("|");goMap(id,la,lo,many?many.split(","):k?[...mLayers,k]:null)}
   else if(ds.rs){rSel=ds.rs;renderRes()}
@@ -1059,8 +1077,8 @@ setInterval(renderTimers,30000);
 
 /* ---------- boot ---------- */
 route();renderSteps();
-Promise.all([fetch("data/creatures.json").then(r=>r.json()),fetch("data/res-index.json").then(r=>r.json()).catch(()=>({})),fetch("data/bosses.json").then(r=>r.json()).catch(()=>({}))]).then(([d,ri,bo])=>{
-  RIDX=ri;BG=bo||{};
+Promise.all([fetch("data/creatures.json").then(r=>r.json()),fetch("data/res-index.json").then(r=>r.json()).catch(()=>({})),fetch("data/bosses.json").then(r=>r.json()).catch(()=>({})),fetch("data/artifacts.json").then(r=>r.json()).catch(()=>null)]).then(([d,ri,bo,ar])=>{
+  RIDX=ri;BG=bo||{};if(ar&&ar.maps)ART=ar;
   C=d.sort((a,b)=>(a.yomi||nm(a)).localeCompare(b.yomi||nm(b),"ja"));C.forEach(c=>c._s=nz(c.ja+" "+c.id+" "+(c.al||"")));CI=Object.fromEntries(C.map(c=>[c.id,c]));
   const mo=MAPS.map(m=>[m[0],m[1]+(PAIDMAP[m[0]]?"（有料）":"")]);
   opts($("#fMap"),"すべて",mo);[$("#mMap"),$("#rMap")].forEach(s=>opts(s,null,mo));
