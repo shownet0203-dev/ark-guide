@@ -84,7 +84,6 @@ details.more summary::-webkit-details-marker{display:none}
 .art:hover{background:var(--chip)}
 .art b{font-size:15px}.art .co{font-variant-numeric:tabular-nums;font-weight:700;margin-left:6px}
 .art small{display:block;color:var(--mut);font-size:12.5px}
-.art .ok{white-space:nowrap;display:inline-block;font-size:11px;border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:6px;color:var(--mut)}
 .artlist{margin-top:10px}.artlist>summary{cursor:pointer;font-weight:700;font-size:16px;padding:6px 0}
 .card b.cn{font:400 17px/1.25 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;padding-right:22px}
 .card .en{font-size:12px;color:var(--mut);margin-top:-2px}
@@ -737,7 +736,7 @@ function renderDinos(){
 let BG={},bsMap="",ART={types:{},maps:{}},mShowArts=ls("marts")!==false;
 const dOrd=(a,id)=>{const l=((a.u||[]).find(x=>x[0]===id)||[])[1]||"";return["ガンマ","ベータ","アルファ"].findIndex(d=>l.includes(d))},f1=x=>(+x).toFixed(1),artJ=k=>(ART.types[k]||{}).j||k;
 const artPlace=a=>[a.w,a.n].filter(Boolean).join("・");
-function artRow(a,mid,showMap){return`<button class="art" type="button" data-go="${mid}|${a.la}|${a.lo}|"><b>★ ${esc(artJ(a.k))}</b><span class="co">${esc(f1(a.la)+", "+f1(a.lo))}</span>${a.ok?'<span class="ok">照合済み</span>':""}<small>${showMap?esc(MAPN[mid])+"・":""}${esc(artPlace(a))}${a.ce&&a.w!=="ボスの報酬"?"（入口 "+esc(f1(a.ce[0])+", "+f1(a.ce[1]))+"）":""}</small>${a.u&&a.u.length?`<small>使うボス：${esc(a.u.map(x=>x[1]).join("、"))}</small>`:showMap?"":"<small>このマップのボスでは使いません</small>"}${a.nt?`<small>${esc(a.nt)}</small>`:""}</button>`}
+function artRow(a,mid,showMap){return`<button class="art" type="button" data-go="${mid}|${a.la}|${a.lo}|"><b>★ ${esc(artJ(a.k))}</b><span class="co">${esc(f1(a.la)+", "+f1(a.lo))}</span>${(()=>{const t=(showMap?esc(MAPN[mid])+(artPlace(a)?"・":""):"")+esc(artPlace(a))+(a.ce&&a.w!=="ボスの報酬"?"（入口 "+esc(f1(a.ce[0])+", "+f1(a.ce[1]))+"）":"");return t?`<small>${t}</small>`:""})()}${a.u&&a.u.length?`<small>使うボス：${esc(a.u.map(x=>x[1]).join("、"))}</small>`:showMap?"":"<small>このマップのボスでは使いません</small>"}${a.rs?`<small>取ったあと復活するまで：${esc(a.rs)}</small>`:""}${a.nt?`<small>${esc(a.nt)}</small>`:""}</button>`}
 const bossName=id=>(CI[id]?nm(CI[id]):(BG[id]&&BG[id].ja)||id).replace(/（ボス）$/,"");
 const lvText=v=>!v?"":/^\d+$/.test(String(v))?"プレイヤーLv"+v+"以上":String(v);
 const ulist=a=>a&&a.length?`<ul class="blist">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
@@ -845,7 +844,7 @@ async function renderMap(){
   if(mMark)h+=hereHTML(m,id);
   if(dn&&s)h+=`<h3>${esc(nm(CI[dn]))}の多い場所</h3><ol class="spots">${s.h.map(p=>`<li><button type="button" data-go="${id}|${p[0]}|${p[1]}|"><span class="co">${esc(p[0]+", "+p[1])}</span><em>${esc(s.b.join("、"))}</em><em></em></button></li>`).join("")}</ol>`;
   h+=keys.filter(k=>mLayers.has(k)).map(k=>spotList(k,m.res[k],id,cf)).join("");
-  if(ART.maps[id]&&mShowArts)h+=`<details class="artlist" open><summary>★ アーティファクト（${ART.maps[id].length}）</summary><p class="note" style="margin:0 0 4px">位置はゲームデータ（ver 1.101）。「照合済み」は wiki の洞窟データか攻略サイトの座標と合っているもの。洞窟・場所の名前は wiki とゲームデータの英語名です。</p>${ART.maps[id].map(a=>artRow(a,id,false)).join("")}</details>`;
+  if(ART.maps[id]&&mShowArts)h+=`<details class="artlist" open><summary>★ アーティファクト（${ART.maps[id].length}）</summary><p class="note" style="margin:0 0 4px">位置はゲームデータ（ver 1.101）で、wiki の ASA 版の地図ともすべて一致しています。洞窟・場所の名前は wiki の英語名です。</p>${ART.maps[id].map(a=>artRow(a,id,false)).join("")}</details>`;
   if(m.caves&&m.caves.length)h+=`<h3>洞窟</h3><ol class="spots">${m.caves.map(c=>`<li><button type="button" data-go="${id}|${c.la}|${c.lo}|"><span class="co">${esc(c.la)}, ${esc(c.lo)}</span><em style="font-size:13px;color:inherit">${esc(c.n)}</em><em></em></button></li>`).join("")}</ol>`;
   $("#mSide").innerHTML=h||'<p class="note">地図の下の素材ボタンを押すと、多い場所の一覧が出ます。</p>';
 }
